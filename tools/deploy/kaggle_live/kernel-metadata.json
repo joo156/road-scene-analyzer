@@ -1,0 +1,15 @@
+{
+  "id": "USERNAME/rsa-live-demo",
+  "title": "rsa-live-demo",
+  "code_file": "live_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["USERNAME/rsa-live-app"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,14 @@
+values:
+  lane.fit.hough.rho: 1
+  lane.fit.hough.theta_deg: 1
+  lane.fit.hough.threshold: 30
+  lane.fit.hough.min_line_length: 10
+  lane.fit.hough.max_line_gap: 5
+  lane.fit.hough.angle_max_deg: 20
+rule: lowest mae_valid among settings with valid_fraction >= best - 0.02; ties keep
+  the earlier grid entry; classical candidates
+split: tusimple val
+n_images: 560
+n_settings: 192
+lane_weights: runs/lane_cnn_s0/best.pt
+note: RANSAC, candidate and CNN values are the E1 values (runs/E1/tuned.yaml), unchanged

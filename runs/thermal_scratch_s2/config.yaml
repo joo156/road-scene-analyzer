@@ -1,0 +1,16 @@
+model: object_cnn
+data: thermal_crops
+epochs: 30
+batch: 128
+lr: 0.001
+weight_decay: 0.0001
+patience: 30
+augment: false
+seed: 2
+init_from: null
+classes:
+- background
+- person
+- bicycle
+- car
+device: auto

@@ -1,0 +1,5 @@
+object_layer: features.2.2
+object_centre_sigma_frac: 0.25
+lane_layer: features.2.2
+lane_centre_sigma_frac: 0.25
+tuned_on: val (object_crops_val.npz, lane_patches_val.npz)

@@ -1,0 +1,19 @@
+values:
+  lane.fit.residual_threshold: 8.0
+  lane.fit.min_inliers: 100
+  lane.patch.threshold: 0.95
+  lane.soft.unscored_weight: 1.0
+  lane.soft.min_weight: 0.0
+  lane.soft.gamma: 2
+  lane.fit.quad_max_abs_a: 7.5e-05
+  lane.fit.quad_min_span: 0.3
+  lane.temporal.q: 4.0
+  lane.temporal.gate_px: 20.0
+  lane.temporal.reacq_k: 3
+rule: lowest mae_valid among settings with valid_fraction >= best - 0.02; ties keep
+  the earlier grid entry
+split: tusimple val
+n_images: 560
+steps: 4 (quadratic), 5 (temporal); steps 1-3 values copied from the config (tuned
+  in runs/E1/tuned.yaml)
+lane_weights: runs/lane_cnn_s0/best.pt

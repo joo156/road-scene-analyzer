@@ -1,0 +1,37 @@
+values:
+  lane.fit.residual_threshold: 8.0
+  lane.fit.min_inliers: 100
+  lane.patch.threshold: 0.95
+  lane.soft.unscored_weight: 1.0
+  lane.soft.min_weight: 0.0
+  lane.soft.gamma: 2
+  lane.fit.quad_max_abs_a: 7.5e-05
+  lane.fit.quad_min_span: 0.3
+  lane.temporal.q: 4.0
+  lane.temporal.gate_px: 20.0
+  lane.temporal.reacq_k: 3
+  lane.temporal.assoc: nearest
+  lane.temporal.init_tol: 0.1
+  lane.temporal.swap_centre: false
+  lane.temporal.swap_margin: 0.0
+  lane.temporal.gate_sigma: 0.0
+  lane.temporal.reacq_mode: both_shift
+  lane.temporal.max_miss: 5
+  lane.temporal.implied_side: true
+  lane.temporal.width_source: calibrated
+rule: lowest mae_valid among settings with valid_fraction >= best - 0.02; ties keep
+  the earlier grid entry
+split: tusimple val
+n_images: 560
+steps: 'E1c lane-change knobs (grid 1 then grid 2, init_tol extended once; runs/E1c/tune_lanechange_grid{1,2}.csv)
+  on top of the E1b values (runs/E1b/tuned.yaml), replayed from the val peak/fit cache
+  runs/E1c/cache/val (replay reproduces runs/E1b/val cnn_temporal: 0 mismatches)'
+val_choice:
+  valid_fraction: 0.9875
+  mae_valid: 11.063
+  mae_penalized: 14.925
+val_E1b_cnn_temporal:
+  valid_fraction: 0.9589
+  mae_valid: 11.503
+  mae_penalized: 19.641
+lane_weights: runs/lane_cnn_s0/best.pt

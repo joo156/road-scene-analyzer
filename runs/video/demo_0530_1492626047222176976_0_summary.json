@@ -1,0 +1,53 @@
+{
+ "src": "data/tusimple/clips/0530/1492626047222176976_0",
+ "out_path": "runs/video/demo_0530_1492626047222176976_0.mp4",
+ "tracks_csv": "runs/video/demo_0530_1492626047222176976_0_tracks.csv",
+ "frames_csv": "runs/video/demo_0530_1492626047222176976_0_frames.csv",
+ "n_frames": 20,
+ "fps": 20.0,
+ "propose_every": 5,
+ "proposer": "detector",
+ "proposer_device": "mps",
+ "ms_per_frame": 191.9702479004627,
+ "ms_per_frame_median": 46.178229509678204,
+ "ms_per_stage": {
+  "lanes": 44.66087920227437,
+  "proposals": 694.1410104991519,
+  "classify": 15.293000247766031,
+  "tracking": 0.08719574616407044,
+  "draw_write": 5.16518534932402,
+  "total": 191.9702479004627
+ },
+ "ldw": {
+  "threshold_m": 0.5,
+  "k": 2,
+  "frames_warning": 19,
+  "lane_width_px": 1006.6258023262017
+ },
+ "tracks": {
+  "n_tracks_all": 5,
+  "n_tracks": 4,
+  "n_singletons": 1,
+  "span_frames": {
+   "mean": 16.0,
+   "median": 16.0,
+   "p10": 16.0,
+   "p90": 16.0,
+   "max": 16.0
+  },
+  "n_obs": {
+   "mean": 4.0,
+   "median": 4.0,
+   "p10": 4.0,
+   "p90": 4.0,
+   "max": 4.0
+  },
+  "obs_pairs": 12,
+  "raw_flips": 3,
+  "smooth_flips": 0,
+  "raw_flip_rate": 0.25,
+  "smooth_flip_rate": 0.0,
+  "tracks_with_raw_flip": 2,
+  "tracks_with_smooth_flip": 0
+ }
+}

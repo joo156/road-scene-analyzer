@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Road Scene Analyzer: live demo</title>
+<style>
+  :root {
+    --bg: #05070d; --bg-2: #0a0f1c; --card: rgba(13, 19, 34, .78); --line: rgba(148, 163, 184, .16);
+    --text: #e7ecf5; --text-2: #a7b2c4; --text-3: #8d9ab0; --ok: #34d399; --warn: #fbbf24;
+    --grad: linear-gradient(115deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--font); color: var(--text); line-height: 1.5;
+    background: radial-gradient(1100px 600px at 15% -10%, rgba(34, 211, 238, .12), transparent 60%),
+                radial-gradient(900px 600px at 110% 10%, rgba(192, 132, 252, .12), transparent 60%),
+                linear-gradient(180deg, var(--bg), var(--bg-2));
+    display: flex; align-items: center; justify-content: center; padding: 32px 18px; min-height: 100vh;
+  }
+  main {
+    width: 100%; max-width: 620px; background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 34px 32px 28px; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .05);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+          background: rgba(255, 255, 255, .04); border: 1px solid var(--line); flex: none; }
+  .logo svg { width: 34px; height: 34px; }
+  h1 { margin: 0; font-size: 1.55rem; letter-spacing: -.01em; }
+  .tag { margin: 2px 0 0; color: var(--text-2); font-size: .95rem; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-2);
+            border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin: 4px 0 18px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+  .status[data-state="live"] .dot { background: var(--ok); box-shadow: 0 0 0 4px rgba(52, 211, 153, .16); }
+  .status[data-state="off"] .dot { background: var(--warn); }
+  .msg { font-size: 1.08rem; margin: 0 0 18px; }
+  .open {
+    display: block; text-align: center; text-decoration: none; color: #04121a; font-weight: 700; font-size: 1.15rem;
+    background: var(--grad); border-radius: 14px; padding: 16px 20px; margin: 4px 0 14px;
+    box-shadow: 0 14px 30px -14px rgba(129, 140, 248, .7);
+  }
+  .open:hover { filter: brightness(1.08); }
+  .open:focus-visible { outline: 3px solid #67e8f9; outline-offset: 3px; }
+  .meta { color: var(--text-2); font-size: .92rem; margin: 0 0 6px; }
+  .meta b { color: var(--text); font-weight: 600; }
+  .small { color: var(--text-3); font-size: .85rem; margin: 10px 0 0; }
+  .small button { font: inherit; color: #67e8f9; background: none; border: 0; padding: 0; cursor: pointer;
+                  text-decoration: underline; }
+  .about { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--text-2);
+           font-size: .93rem; }
+  .about p { margin: 0 0 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+      <path d="M17.2 8 9 32" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M22.8 8 31 32" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M20 11v3.2M20 19v4M20 27.5v4.5" stroke="#e7ecf5" stroke-opacity=".85" stroke-width="2.4"
+            stroke-linecap="round" fill="none"/></svg></div>
+    <div>
+      <h1>Road Scene Analyzer</h1>
+      <p class="tag">Lanes, vehicles, signs and thermal objects from road images</p>
+    </div>
+  </div>
+
+  <div id="status" class="status" data-state="check" role="status" aria-live="polite">
+    <i class="dot" aria-hidden="true"></i><span id="status-text">Checking the live demo…</span>
+  </div>
+
+  <section id="live" hidden>
+    <p class="msg">The live demo is running.</p>
+    <a id="open" class="open" href="#" target="_blank" rel="noopener noreferrer">Open the live demo</a>
+    <p class="meta">Started <b id="started"></b> · expected to run until about <b id="ends"></b></p>
+    <p id="redirect" class="small" hidden>Opening it in <span id="count">2</span> s…
+      <button id="cancel" type="button">stay on this page</button></p>
+  </section>
+
+  <section id="off" hidden>
+    <p class="msg">The live demo is not running right now. Ask the team to start it.</p>
+    <p class="small">This page checks again every minute and shows the button as soon as a run starts.</p>
+  </section>
+
+  <section id="err" hidden>
+    <p class="msg">Could not check whether the demo is running (network problem).</p>
+    <p class="small"><button id="retry" type="button">Try again</button></p>
+  </section>
+
+  <div class="about">
+    <p>A computer-vision demo for dash-cam road scenes, built for the CSE 353 Computer Vision final project:
+      lane lines, vehicles named by our own CNN, traffic signs, distances, short clips with tracking and warnings,
+      and people, bicycles and cars in thermal camera frames.</p>
+    <p>The demo runs on a free cloud machine for up to 12 hours at a time, so its address changes with every run.
+      This page always points to the current one.</p>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const TOPIC = '__NTFY_TOPIC__';
+  const FEED = 'https://ntfy.sh/' + encodeURIComponent(TOPIC) + '/json?poll=1&since=12h';
+  const LINK_RE = /^https:\/\/[a-z0-9-]+\.gradio\.live\/?$/;   // anything else is ignored (anyone can post)
+  const FRESH_S = 45 * 60;      // the demo re-announces itself every 20 min; older means it stopped
+  const RUN_S = 12 * 3600;      // Kaggle stops a CPU session after 12 h
+  const $ = (id) => document.getElementById(id);
+  let timer = null, redirectTimer = null, redirected = false;
+
+  const fmt = (t) => new Date(t * 1000).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+
+  function show(which, statusText, state) {
+    for (const id of ['live', 'off', 'err']) $(id).hidden = id !== which;
+    $('status').dataset.state = state;
+    $('status-text').textContent = statusText;
+  }
+
+  // Latest announcement: {link, start, end} when a run is live now, else null. Exposed for testing.
+  function pick(lines, now) {
+    const msgs = [];
+    for (const line of lines) {
+      let m; try { m = JSON.parse(line); } catch (e) { continue; }
+      if (!m || m.event !== 'message' || typeof m.message !== 'string' || typeof m.time !== 'number') continue;
+      const body = m.message.trim();
+      if (body === 'offline' || LINK_RE.test(body)) msgs.push({ body, time: m.time, tags: m.tags || [] });
+    }
+    msgs.sort((a, b) => a.time - b.time);
+    const last = msgs[msgs.length - 1];
+    if (!last || last.body === 'offline' || now - last.time > FRESH_S) return null;
+    let start = last.time;
+    for (let i = msgs.length - 1; i >= 0 && msgs[i].body === last.body; i--) start = msgs[i].time;
+    let end = start + RUN_S;
+    for (const t of last.tags) { const g = /^end-(\d{9,11})$/.exec(String(t)); if (g) end = +g[1]; }
+    if (now > end) return null;
+    return { link: last.body, start, end };
+  }
+  window.rsaPick = pick;
+
+  function autoRedirect(link) {
+    if (redirected || window.self !== window.top) return;   // inside the huggingface.co frame: the button only
+    redirected = true;
+    let n = 2;
+    $('redirect').hidden = false;
+    redirectTimer = setInterval(() => {
+      n -= 1; $('count').textContent = String(Math.max(n, 0));
+      if (n <= 0) { clearInterval(redirectTimer); window.location.assign(link); }
+    }, 1000);
+  }
+
+  async function check() {
+    clearTimeout(timer);
+    try {
+      const r = await fetch(FEED, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const live = pick((await r.text()).split('\n').filter(Boolean), Date.now() / 1000);
+      if (live) {
+        $('open').href = live.link;
+        $('open').title = live.link;
+        $('started').textContent = fmt(live.start);
+        $('ends').textContent = fmt(live.end);
+        show('live', 'Live now', 'live');
+        autoRedirect(live.link);
+        timer = setTimeout(check, 5 * 60 * 1000);
+      } else {
+        show('off', 'Not running', 'off');
+        timer = setTimeout(check, 60 * 1000);
+      }
+    } catch (e) {
+      show('err', 'Status unknown', 'check');
+      timer = setTimeout(check, 60 * 1000);
+    }
+  }
+
+  $('cancel').addEventListener('click', () => { clearInterval(redirectTimer); $('redirect').hidden = true; });
+  $('retry').addEventListener('click', check);
+  check();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "bias": [
+    0.0,
+    1.2,
+    -2.2,
+    0.5
+  ],
+  "classes": [
+    "background",
+    "car",
+    "bus",
+    "motorcycle"
+  ],
+  "val_macro_f1_before": 0.7658639317798928,
+  "val_macro_f1_after": 0.7970547314252738,
+  "tuned_on": "object_crops_val.npz"
+}

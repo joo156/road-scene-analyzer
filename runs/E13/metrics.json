@@ -1,0 +1,3226 @@
+{
+  "name": "E13",
+  "hardware": "Linux-6.18.67+-x86_64-with-glibc2.39 | x86_64 | python 3.13.16 | torch 2.11.0+cu130 device cuda",
+  "classes": [
+    "background",
+    "person",
+    "bicycle",
+    "car"
+  ],
+  "test_set": "cache/thermal_crops_test.npz",
+  "train_hardware": [
+    "Linux-6.18.67+-x86_64-with-glibc2.39 | x86_64 x86_64 | python 3.13.16 | torch 2.11.0+cu130 | device cuda (Tesla T4)"
+  ],
+  "init": {
+    "scratch_s0": null,
+    "scratch_s1": null,
+    "scratch_s2": null,
+    "finetune_s0": {
+      "init_from": "runs/object_cnn_noaug_s0/best.pt",
+      "init_classes": [
+        "background",
+        "car",
+        "bus",
+        "motorcycle"
+      ],
+      "head_replaced": true,
+      "n_tensors_loaded": 24,
+      "n_tensors_total": 26,
+      "skipped": [
+        "head.3.weight",
+        "head.3.bias"
+      ]
+    },
+    "finetune_s1": {
+      "init_from": "runs/object_cnn_noaug_s0/best.pt",
+      "init_classes": [
+        "background",
+        "car",
+        "bus",
+        "motorcycle"
+      ],
+      "head_replaced": true,
+      "n_tensors_loaded": 24,
+      "n_tensors_total": 26,
+      "skipped": [
+        "head.3.weight",
+        "head.3.bias"
+      ]
+    },
+    "finetune_s2": {
+      "init_from": "runs/object_cnn_noaug_s0/best.pt",
+      "init_classes": [
+        "background",
+        "car",
+        "bus",
+        "motorcycle"
+      ],
+      "head_replaced": true,
+      "n_tensors_loaded": 24,
+      "n_tensors_total": 26,
+      "skipped": [
+        "head.3.weight",
+        "head.3.bias"
+      ]
+    }
+  },
+  "data_counts": {
+    "root": "data/flir/FLIR_ADAS_v2",
+    "folders": {
+      "train": "images_thermal_train",
+      "val": "images_thermal_val",
+      "test": "video_thermal_test"
+    },
+    "classes": [
+      "background",
+      "person",
+      "bicycle",
+      "car"
+    ],
+    "val_source": "train_videos",
+    "group_check": {
+      "overlap": {},
+      "removed": {}
+    },
+    "videos": {
+      "train": 119,
+      "val": 14,
+      "test": 8,
+      "test_images": 17
+    },
+    "frames": {
+      "train": 8951,
+      "val": 1791,
+      "test": 3749,
+      "test_images": 1144
+    },
+    "folder_info": {
+      "train": {
+        "status": "ok",
+        "split_dir": "images_thermal_train",
+        "n_images": 10742,
+        "n_boxes": 175040,
+        "n_bad_annotations": 0,
+        "n_videos": 133,
+        "categories": [
+          "airplane",
+          "apple",
+          "backpack",
+          "banana",
+          "baseball bat",
+          "baseball glove",
+          "bear",
+          "bed",
+          "bench",
+          "bike",
+          "bird",
+          "boat",
+          "bottle",
+          "bowl",
+          "broccoli",
+          "bus",
+          "cake",
+          "car",
+          "carrot",
+          "cat",
+          "cell phone",
+          "chair",
+          "couch",
+          "cow",
+          "cup",
+          "deer",
+          "dining table",
+          "dog",
+          "donut",
+          "elephant",
+          "face",
+          "fork",
+          "frisbee",
+          "giraffe",
+          "handbag",
+          "hot dog",
+          "hydrant",
+          "keyboard",
+          "kite",
+          "knife",
+          "laptop",
+          "license plate",
+          "light",
+          "microwave",
+          "motor",
+          "mouse",
+          "orange",
+          "other vehicle",
+          "oven",
+          "parking meter",
+          "person",
+          "pizza",
+          "potted plant",
+          "remote",
+          "rider",
+          "sandwich",
+          "scissors",
+          "scooter",
+          "sheep",
+          "sign",
+          "sink",
+          "skateboard",
+          "skis",
+          "snowboard",
+          "spoon",
+          "sports ball",
+          "stroller",
+          "suitcase",
+          "surfboard",
+          "tennis racket",
+          "tie",
+          "toaster",
+          "toilet",
+          "train",
+          "truck",
+          "tv",
+          "umbrella",
+          "vase",
+          "wine glass",
+          "zebra"
+        ],
+        "extra_info_keys": {
+          "hours": 3144,
+          "scene": 10697,
+          "video_id": 10742,
+          "weather": 1125
+        },
+        "daynight_sources": {
+          "frame": 3046,
+          "index.json": 3006,
+          "video": 4634,
+          "none": 56
+        }
+      },
+      "val": {
+        "status": "ok",
+        "split_dir": "images_thermal_val",
+        "n_images": 1144,
+        "n_boxes": 16696,
+        "n_bad_annotations": 0,
+        "n_videos": 17,
+        "categories": [
+          "airplane",
+          "apple",
+          "backpack",
+          "banana",
+          "baseball bat",
+          "baseball glove",
+          "bear",
+          "bed",
+          "bench",
+          "bike",
+          "bird",
+          "boat",
+          "bottle",
+          "bowl",
+          "broccoli",
+          "bus",
+          "cake",
+          "car",
+          "carrot",
+          "cat",
+          "cell phone",
+          "chair",
+          "couch",
+          "cow",
+          "cup",
+          "deer",
+          "dining table",
+          "dog",
+          "donut",
+          "elephant",
+          "face",
+          "fork",
+          "frisbee",
+          "giraffe",
+          "handbag",
+          "hot dog",
+          "hydrant",
+          "keyboard",
+          "kite",
+          "knife",
+          "laptop",
+          "license plate",
+          "light",
+          "microwave",
+          "motor",
+          "mouse",
+          "orange",
+          "other vehicle",
+          "oven",
+          "parking meter",
+          "person",
+          "pizza",
+          "potted plant",
+          "remote",
+          "rider",
+          "sandwich",
+          "scissors",
+          "scooter",
+          "sheep",
+          "sign",
+          "sink",
+          "skateboard",
+          "skis",
+          "snowboard",
+          "spoon",
+          "sports ball",
+          "stroller",
+          "suitcase",
+          "surfboard",
+          "tennis racket",
+          "tie",
+          "toaster",
+          "toilet",
+          "train",
+          "truck",
+          "tv",
+          "umbrella",
+          "vase",
+          "wine glass",
+          "zebra"
+        ],
+        "extra_info_keys": {
+          "hours": 236,
+          "scene": 1130,
+          "video_id": 1144,
+          "weather": 126
+        },
+        "daynight_sources": {
+          "frame": 236,
+          "video": 651,
+          "index.json": 257
+        }
+      },
+      "test": {
+        "status": "ok",
+        "split_dir": "video_thermal_test",
+        "n_images": 3749,
+        "n_boxes": 62317,
+        "n_bad_annotations": 0,
+        "n_videos": 8,
+        "categories": [
+          "airplane",
+          "apple",
+          "backpack",
+          "banana",
+          "baseball bat",
+          "baseball glove",
+          "bear",
+          "bed",
+          "bench",
+          "bike",
+          "bird",
+          "boat",
+          "bottle",
+          "bowl",
+          "broccoli",
+          "bus",
+          "cake",
+          "car",
+          "carrot",
+          "cat",
+          "cell phone",
+          "chair",
+          "couch",
+          "cow",
+          "cup",
+          "deer",
+          "dining table",
+          "dog",
+          "donut",
+          "elephant",
+          "face",
+          "fork",
+          "frisbee",
+          "giraffe",
+          "handbag",
+          "hot dog",
+          "hydrant",
+          "keyboard",
+          "kite",
+          "knife",
+          "laptop",
+          "license plate",
+          "light",
+          "microwave",
+          "motor",
+          "mouse",
+          "orange",
+          "other vehicle",
+          "oven",
+          "parking meter",
+          "person",
+          "pizza",
+          "potted plant",
+          "remote",
+          "rider",
+          "sandwich",
+          "scissors",
+          "scooter",
+          "sheep",
+          "sign",
+          "sink",
+          "skateboard",
+          "skis",
+          "snowboard",
+          "spoon",
+          "sports ball",
+          "stroller",
+          "suitcase",
+          "surfboard",
+          "tennis racket",
+          "tie",
+          "toaster",
+          "toilet",
+          "train",
+          "truck",
+          "tv",
+          "umbrella",
+          "vase",
+          "wine glass",
+          "zebra"
+        ],
+        "extra_info_keys": {
+          "video_id": 3749
+        },
+        "daynight_sources": {
+          "index.json": 1925,
+          "none": 1824
+        }
+      }
+    },
+    "train": {
+      "folders": [
+        "images_thermal_train"
+      ],
+      "n_images_in_split": 8951,
+      "n_videos": 119,
+      "n_images_cropped": 6482,
+      "n_failed": 0,
+      "failed_reasons": {},
+      "flir_box_counts": {
+        "car": 54230,
+        "person": 37717,
+        "sign": 18922,
+        "light": 14957,
+        "bike": 5416,
+        "other vehicle": 1063,
+        "bus": 1062,
+        "motor": 966,
+        "hydrant": 811,
+        "truck": 778,
+        "scooter": 15,
+        "stroller": 15,
+        "skateboard": 14,
+        "train": 5,
+        "dog": 4,
+        "deer": 3
+      },
+      "true_counts": {
+        "person": 12277,
+        "bicycle": 3574,
+        "car": 32840
+      },
+      "dropped_small": {
+        "person": 25440,
+        "bicycle": 1842,
+        "car": 21390
+      },
+      "dropped_by_cap": {
+        "car": 24840,
+        "person": 4277
+      },
+      "saved_counts": {
+        "background": 8772,
+        "person": 8000,
+        "bicycle": 3574,
+        "car": 8000
+      },
+      "background_hard": 2290,
+      "background_random": 6482,
+      "daynight_images": {
+        "day": 5933,
+        "night": 2962,
+        "unknown": 56
+      },
+      "daynight_sources": {
+        "video": 4355,
+        "frame": 2292,
+        "index.json": 2248,
+        "none": 56
+      },
+      "daynight_crops": {
+        "day": 18970,
+        "night": 9304,
+        "unknown": 72
+      },
+      "videos_with_class": {
+        "background": 119,
+        "person": 98,
+        "bicycle": 77,
+        "car": 118
+      }
+    },
+    "val": {
+      "folders": [
+        "images_thermal_train"
+      ],
+      "n_images_in_split": 1791,
+      "n_videos": 14,
+      "n_images_cropped": 1632,
+      "n_failed": 0,
+      "failed_reasons": {},
+      "flir_box_counts": {
+        "car": 19393,
+        "person": 12761,
+        "sign": 1848,
+        "bike": 1821,
+        "light": 1241,
+        "bus": 1183,
+        "other vehicle": 310,
+        "hydrant": 284,
+        "motor": 150,
+        "truck": 51,
+        "skateboard": 15,
+        "deer": 5
+      },
+      "true_counts": {
+        "person": 2800,
+        "bicycle": 1077,
+        "car": 11381
+      },
+      "dropped_small": {
+        "person": 9961,
+        "bicycle": 744,
+        "car": 8012
+      },
+      "dropped_by_cap": {
+        "car": 3381,
+        "person": 0
+      },
+      "saved_counts": {
+        "background": 1976,
+        "person": 2800,
+        "bicycle": 1077,
+        "car": 8000
+      },
+      "background_hard": 344,
+      "background_random": 1632,
+      "daynight_images": {
+        "day": 1163,
+        "night": 628
+      },
+      "daynight_sources": {
+        "index.json": 758,
+        "frame": 754,
+        "video": 279
+      },
+      "daynight_crops": {
+        "day": 9802,
+        "night": 4051
+      },
+      "videos_with_class": {
+        "background": 14,
+        "person": 9,
+        "bicycle": 8,
+        "car": 13
+      }
+    },
+    "test": {
+      "folders": [
+        "video_thermal_test"
+      ],
+      "n_images_in_split": 3749,
+      "n_videos": 8,
+      "n_images_cropped": 2882,
+      "n_failed": 0,
+      "failed_reasons": {},
+      "flir_box_counts": {
+        "car": 30517,
+        "person": 12323,
+        "light": 6758,
+        "sign": 5660,
+        "motor": 3314,
+        "truck": 2634,
+        "other vehicle": 696,
+        "hydrant": 277,
+        "bike": 113,
+        "dog": 25
+      },
+      "true_counts": {
+        "person": 2473,
+        "bicycle": 38,
+        "car": 14525
+      },
+      "dropped_small": {
+        "person": 9850,
+        "bicycle": 75,
+        "car": 15992
+      },
+      "dropped_by_cap": {
+        "car": 6525,
+        "person": 0
+      },
+      "saved_counts": {
+        "background": 3528,
+        "person": 2473,
+        "bicycle": 38,
+        "car": 8000
+      },
+      "background_hard": 646,
+      "background_random": 2882,
+      "daynight_images": {
+        "unknown": 1824,
+        "night": 1497,
+        "day": 428
+      },
+      "daynight_sources": {
+        "index.json": 1925,
+        "none": 1824
+      },
+      "daynight_crops": {
+        "night": 1760,
+        "unknown": 9162,
+        "day": 3117
+      },
+      "videos_with_class": {
+        "background": 8,
+        "person": 5,
+        "bicycle": 1,
+        "car": 8
+      }
+    },
+    "test_images": {
+      "folders": [
+        "images_thermal_val"
+      ],
+      "n_images_in_split": 1144,
+      "n_videos": 17,
+      "n_images_cropped": 1045,
+      "n_failed": 0,
+      "failed_reasons": {},
+      "flir_box_counts": {
+        "car": 7133,
+        "person": 4470,
+        "sign": 2472,
+        "light": 2005,
+        "bus": 179,
+        "bike": 170,
+        "hydrant": 94,
+        "other vehicle": 63,
+        "motor": 55,
+        "truck": 46,
+        "stroller": 6,
+        "skateboard": 3
+      },
+      "true_counts": {
+        "person": 1256,
+        "bicycle": 135,
+        "car": 4577
+      },
+      "dropped_small": {
+        "person": 3214,
+        "bicycle": 35,
+        "car": 2556
+      },
+      "dropped_by_cap": {
+        "car": 0,
+        "person": 0
+      },
+      "saved_counts": {
+        "background": 1450,
+        "person": 1256,
+        "bicycle": 135,
+        "car": 4577
+      },
+      "background_hard": 405,
+      "background_random": 1045,
+      "daynight_images": {
+        "day": 775,
+        "night": 369
+      },
+      "daynight_sources": {
+        "video": 651,
+        "index.json": 257,
+        "frame": 236
+      },
+      "daynight_crops": {
+        "day": 5566,
+        "night": 1852
+      },
+      "videos_with_class": {
+        "background": 17,
+        "person": 13,
+        "bicycle": 8,
+        "car": 17
+      }
+    }
+  },
+  "seed_summary": {
+    "scratch": {
+      "accuracy": {
+        "mean": 0.941994918916352,
+        "std": 0.0011065536669497924,
+        "n": 3,
+        "values": [
+          0.9432295747560367,
+          0.9416625115748984,
+          0.941092670418121
+        ]
+      },
+      "macro_f1": {
+        "mean": 0.7731157513560384,
+        "std": 0.006370907785196783,
+        "n": 3,
+        "values": [
+          0.7702289357410632,
+          0.7686992796672109,
+          0.7804190386598409
+        ]
+      },
+      "f1_background": {
+        "mean": 0.925179339700185,
+        "std": 0.003930364004088232,
+        "n": 3,
+        "values": [
+          0.9239042753428341,
+          0.9295889295889296,
+          0.9220448141687911
+        ]
+      },
+      "f1_person": {
+        "mean": 0.9646078065366468,
+        "std": 0.0031624059002116124,
+        "n": 3,
+        "values": [
+          0.9662921348314607,
+          0.9609597397315982,
+          0.9665715450468814
+        ]
+      },
+      "f1_bicycle": {
+        "mean": 0.24897198259056344,
+        "std": 0.027751399667090677,
+        "n": 3,
+        "values": [
+          0.2358490566037736,
+          0.2302158273381295,
+          0.28085106382978725
+        ]
+      },
+      "f1_car": {
+        "mean": 0.9537038765967579,
+        "std": 0.0013608857646079232,
+        "n": 3,
+        "values": [
+          0.9548702761861843,
+          0.9540326220101863,
+          0.9522087315939034
+        ]
+      },
+      "shared_accuracy": {
+        "mean": 0.9393071940781864,
+        "std": 0.0019247558686841207,
+        "n": 3,
+        "values": [
+          0.9413601665510063,
+          0.9390180430256766,
+          0.9375433726578765
+        ]
+      },
+      "shared_macro_f1": {
+        "mean": 0.9428908044572847,
+        "std": 0.002457326160567233,
+        "n": 3,
+        "values": [
+          0.9433940917661847,
+          0.9450575235285096,
+          0.94022079807716
+        ]
+      },
+      "shared_f1_background": {
+        "mean": 0.9288074328055963,
+        "std": 0.003741264551341075,
+        "n": 3,
+        "values": [
+          0.9286486486486486,
+          0.9326255614536546,
+          0.9251480883144857
+        ]
+      },
+      "shared_f1_car": {
+        "mean": 0.9569741761089731,
+        "std": 0.0014913501902273567,
+        "n": 3,
+        "values": [
+          0.958139534883721,
+          0.9574894856033646,
+          0.9552935078398341
+        ]
+      },
+      "train_min": {
+        "mean": 3.2465975344888895,
+        "std": 0.0373021920074403,
+        "n": 3,
+        "values": [
+          3.2035535071666668,
+          3.266754882450001,
+          3.2694842138500007
+        ]
+      }
+    },
+    "finetune": {
+      "accuracy": {
+        "mean": 0.9453664790939525,
+        "std": 0.007411016470790218,
+        "n": 3,
+        "values": [
+          0.9407365196951349,
+          0.941448821141107,
+          0.9539140964456158
+        ]
+      },
+      "macro_f1": {
+        "mean": 0.7956837940344732,
+        "std": 0.017409569736456448,
+        "n": 3,
+        "values": [
+          0.8019209706585929,
+          0.7760147876241239,
+          0.8091156238207031
+        ]
+      },
+      "f1_background": {
+        "mean": 0.935056506279457,
+        "std": 0.005773575612714212,
+        "n": 3,
+        "values": [
+          0.9341624983101258,
+          0.9297820823244553,
+          0.9412249382037902
+        ]
+      },
+      "f1_person": {
+        "mean": 0.9535819843274593,
+        "std": 0.013562973106391991,
+        "n": 3,
+        "values": [
+          0.9385877175435087,
+          0.9571633531461365,
+          0.9649948822927329
+        ]
+      },
+      "f1_bicycle": {
+        "mean": 0.33807304423329754,
+        "std": 0.06431801958209267,
+        "n": 3,
+        "values": [
+          0.38341968911917096,
+          0.2644628099173554,
+          0.36633663366336633
+        ]
+      },
+      "f1_car": {
+        "mean": 0.9560236412976794,
+        "std": 0.0068499869531758,
+        "n": 3,
+        "values": [
+          0.9515139776615663,
+          0.9526509051085486,
+          0.9639060411229232
+        ]
+      },
+      "shared_accuracy": {
+        "mean": 0.9447143187601202,
+        "std": 0.008141746083173723,
+        "n": 3,
+        "values": [
+          0.9389312977099237,
+          0.9411866759195003,
+          0.9540249826509368
+        ]
+      },
+      "shared_macro_f1": {
+        "mean": 0.9497760229498664,
+        "std": 0.005716862343315578,
+        "n": 3,
+        "values": [
+          0.9468953017774472,
+          0.9460725912388015,
+          0.9563601758333506
+        ]
+      },
+      "shared_f1_background": {
+        "mean": 0.9390875374776083,
+        "std": 0.005437712228250628,
+        "n": 3,
+        "values": [
+          0.937584803256445,
+          0.934559221200649,
+          0.9451185879757308
+        ]
+      },
+      "shared_f1_car": {
+        "mean": 0.9604645084221247,
+        "std": 0.006219446973899599,
+        "n": 3,
+        "values": [
+          0.9562058002984494,
+          0.957585961276954,
+          0.9676017636909706
+        ]
+      },
+      "train_min": {
+        "mean": 3.2678882669999996,
+        "std": 0.0008259768897289643,
+        "n": 3,
+        "values": [
+          3.2675637199499987,
+          3.268827225616667,
+          3.2672738554333325
+        ]
+      }
+    }
+  },
+  "paired": {
+    "a": "scratch",
+    "b": "finetune",
+    "mcnemar_per_seed": [
+      {
+        "seed": 0,
+        "n_items": 14039,
+        "n01_a_wrong_b_right": 269,
+        "n10_a_right_b_wrong": 304,
+        "p_value": 0.1554387820321599,
+        "acc_a": 0.9432295747560367,
+        "acc_b": 0.9407365196951349
+      },
+      {
+        "seed": 1,
+        "n_items": 14039,
+        "n01_a_wrong_b_right": 251,
+        "n10_a_right_b_wrong": 254,
+        "p_value": 0.9290944505893669,
+        "acc_a": 0.9416625115748984,
+        "acc_b": 0.941448821141107
+      },
+      {
+        "seed": 2,
+        "n_items": 14039,
+        "n01_a_wrong_b_right": 336,
+        "n10_a_right_b_wrong": 156,
+        "p_value": 3.2931112028621867e-16,
+        "acc_a": 0.941092670418121,
+        "acc_b": 0.9539140964456158
+      }
+    ],
+    "macro_f1_seed_test": {
+      "n_seeds": 3,
+      "diffs": [
+        0.0316920349175297,
+        0.007315507956913048,
+        0.028696585160862265
+      ],
+      "mean_diff": 0.022568042678435003,
+      "p_value_ttest_rel": 0.0988139832873761
+    },
+    "per_video_sign_test": {
+      "per_video": [
+        {
+          "video": "4FRnNpmSmwktFJKjg",
+          "n_crops": 2271,
+          "acc_a": 0.9894319682959049,
+          "acc_b": 0.9889916336415676,
+          "diff_b_minus_a": -0.00044033465433723773
+        },
+        {
+          "video": "5RSrbWYu9eokv5bvR",
+          "n_crops": 396,
+          "acc_a": 0.7954545454545454,
+          "acc_b": 0.7474747474747475,
+          "diff_b_minus_a": -0.0479797979797979
+        },
+        {
+          "video": "6tLtjdkv5K5BuhB37",
+          "n_crops": 3006,
+          "acc_a": 0.9527611443779108,
+          "acc_b": 0.9198270126413839,
+          "diff_b_minus_a": -0.03293413173652693
+        },
+        {
+          "video": "SCiKdG3MqZfiE292B",
+          "n_crops": 9351,
+          "acc_a": 0.8445086087049514,
+          "acc_b": 0.8744519302748369,
+          "diff_b_minus_a": 0.02994332156988555
+        },
+        {
+          "video": "ZAtDSNuZZjkZFvMAo",
+          "n_crops": 20910,
+          "acc_a": 0.9666666666666667,
+          "acc_b": 0.9658536585365853,
+          "diff_b_minus_a": -0.0008130081300813385
+        },
+        {
+          "video": "ePoikf5LyTTfqchga",
+          "n_crops": 1044,
+          "acc_a": 0.9865900383141762,
+          "acc_b": 0.9875478927203065,
+          "diff_b_minus_a": 0.0009578544061302763
+        },
+        {
+          "video": "t3f7QC8hZr6zYXpEZ",
+          "n_crops": 3570,
+          "acc_a": 0.9938375350140056,
+          "acc_b": 0.992436974789916,
+          "diff_b_minus_a": -0.0014005602240896309
+        },
+        {
+          "video": "vbrSzr4vFTm5QwuGH",
+          "n_crops": 1569,
+          "acc_a": 0.994263862332696,
+          "acc_b": 0.9955385595920969,
+          "diff_b_minus_a": 0.001274697259400881
+        }
+      ],
+      "n_videos": 8,
+      "n_b_better": 3,
+      "n_a_better": 5,
+      "n_tied": 0,
+      "sign_test_p": 0.7265625
+    }
+  },
+  "domain_gap": {
+    "status": "evaluated: runs/object_cnn_noaug_s0/best.pt",
+    "shared_classes": [
+      "background",
+      "car"
+    ],
+    "rgb_model": [
+      {
+        "weights": "runs/object_cnn_noaug_s0/best.pt",
+        "mode": "plain argmax",
+        "bdd_classes": [
+          "background",
+          "car",
+          "bus",
+          "motorcycle"
+        ],
+        "n_predicted_outside_shared": 1045,
+        "n": 11528,
+        "n_per_class": {
+          "background": 3528,
+          "car": 8000
+        },
+        "accuracy": 0.6355829285218598,
+        "macro_f1": 0.6669843632541461,
+        "per_class": {
+          "background": {
+            "precision": 0.5243623033450435,
+            "recall": 0.9730725623582767,
+            "f1": 0.6814888337468983,
+            "support": 3528
+          },
+          "car": {
+            "precision": 0.989329268292683,
+            "recall": 0.48675,
+            "f1": 0.6524798927613941,
+            "support": 8000
+          }
+        },
+        "shared_classes": [
+          "background",
+          "car"
+        ]
+      },
+      {
+        "weights": "runs/object_cnn_noaug_s0/best.pt",
+        "mode": "+ E5 logit bias (as deployed)",
+        "bdd_classes": [
+          "background",
+          "car",
+          "bus",
+          "motorcycle"
+        ],
+        "n_predicted_outside_shared": 300,
+        "n": 11528,
+        "n_per_class": {
+          "background": 3528,
+          "car": 8000
+        },
+        "accuracy": 0.786086051353227,
+        "macro_f1": 0.7894352965583045,
+        "per_class": {
+          "background": {
+            "precision": 0.6245387453874539,
+            "recall": 0.9594671201814059,
+            "f1": 0.756593652212785,
+            "support": 3528
+          },
+          "car": {
+            "precision": 0.9774449035812672,
+            "recall": 0.709625,
+            "f1": 0.8222769409038239,
+            "support": 8000
+          }
+        },
+        "shared_classes": [
+          "background",
+          "car"
+        ]
+      }
+    ]
+  },
+  "daynight": [
+    {
+      "arm": "scratch",
+      "seed": 0,
+      "group": "all",
+      "n": 14039,
+      "accuracy": 0.9432295747560367,
+      "macro_f1_present": 0.7702289357410632,
+      "f1_background": 0.9239042753428341,
+      "f1_person": 0.9662921348314607,
+      "f1_bicycle": 0.2358490566037736,
+      "f1_car": 0.9548702761861843
+    },
+    {
+      "arm": "scratch",
+      "seed": 0,
+      "group": "day",
+      "n": 3117,
+      "accuracy": 0.849534809111325,
+      "macro_f1_present": 0.8729156577087327,
+      "f1_background": 0.7959183673469388,
+      "f1_person": 0.9762569832402235,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.846571622539036
+    },
+    {
+      "arm": "scratch",
+      "seed": 0,
+      "group": "night",
+      "n": 1760,
+      "accuracy": 0.9772727272727273,
+      "macro_f1_present": 0.980259667639503,
+      "f1_background": 0.974155069582505,
+      "f1_person": 0.9978165938864629,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.9688073394495413
+    },
+    {
+      "arm": "scratch",
+      "seed": 0,
+      "group": "unknown",
+      "n": 9162,
+      "accuracy": 0.9685658153241651,
+      "macro_f1_present": 0.8313345546853128,
+      "f1_background": 0.9599039615846339,
+      "f1_person": 0.9493521790341578,
+      "f1_bicycle": 0.43478260869565216,
+      "f1_car": 0.981299469426807
+    },
+    {
+      "arm": "scratch",
+      "seed": 1,
+      "group": "all",
+      "n": 14039,
+      "accuracy": 0.9416625115748984,
+      "macro_f1_present": 0.7686992796672109,
+      "f1_background": 0.9295889295889296,
+      "f1_person": 0.9609597397315982,
+      "f1_bicycle": 0.2302158273381295,
+      "f1_car": 0.9540326220101863
+    },
+    {
+      "arm": "scratch",
+      "seed": 1,
+      "group": "day",
+      "n": 3117,
+      "accuracy": 0.8424767404555662,
+      "macro_f1_present": 0.8705724249450656,
+      "f1_background": 0.8099364529173888,
+      "f1_person": 0.96,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.8417808219178082
+    },
+    {
+      "arm": "scratch",
+      "seed": 1,
+      "group": "night",
+      "n": 1760,
+      "accuracy": 0.975,
+      "macro_f1_present": 0.9795960641189841,
+      "f1_background": 0.9741207697412076,
+      "f1_person": 0.9978165938864629,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.9668508287292817
+    },
+    {
+      "arm": "scratch",
+      "seed": 1,
+      "group": "unknown",
+      "n": 9162,
+      "accuracy": 0.9690024012224405,
+      "macro_f1_present": 0.8426662676883494,
+      "f1_background": 0.9634647955480281,
+      "f1_person": 0.9482758620689655,
+      "f1_bicycle": 0.47761194029850745,
+      "f1_car": 0.9813124728378966
+    },
+    {
+      "arm": "scratch",
+      "seed": 2,
+      "group": "all",
+      "n": 14039,
+      "accuracy": 0.941092670418121,
+      "macro_f1_present": 0.7804190386598409,
+      "f1_background": 0.9220448141687911,
+      "f1_person": 0.9665715450468814,
+      "f1_bicycle": 0.28085106382978725,
+      "f1_car": 0.9522087315939034
+    },
+    {
+      "arm": "scratch",
+      "seed": 2,
+      "group": "day",
+      "n": 3117,
+      "accuracy": 0.8415142765479627,
+      "macro_f1_present": 0.86622835829816,
+      "f1_background": 0.7877094972067039,
+      "f1_person": 0.9735744089012517,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.8374011687865246
+    },
+    {
+      "arm": "scratch",
+      "seed": 2,
+      "group": "night",
+      "n": 1760,
+      "accuracy": 0.975,
+      "macro_f1_present": 0.9790750483909393,
+      "f1_background": 0.9735099337748344,
+      "f1_person": 0.9978165938864629,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.9658986175115207
+    },
+    {
+      "arm": "scratch",
+      "seed": 2,
+      "group": "unknown",
+      "n": 9162,
+      "accuracy": 0.9684566688495961,
+      "macro_f1_present": 0.8510635006427494,
+      "f1_background": 0.961232843727426,
+      "f1_person": 0.95141065830721,
+      "f1_bicycle": 0.5116279069767442,
+      "f1_car": 0.979982593559617
+    },
+    {
+      "arm": "finetune",
+      "seed": 0,
+      "group": "all",
+      "n": 14039,
+      "accuracy": 0.9407365196951349,
+      "macro_f1_present": 0.8019209706585929,
+      "f1_background": 0.9341624983101258,
+      "f1_person": 0.9385877175435087,
+      "f1_bicycle": 0.38341968911917096,
+      "f1_car": 0.9515139776615663
+    },
+    {
+      "arm": "finetune",
+      "seed": 0,
+      "group": "day",
+      "n": 3117,
+      "accuracy": 0.8710298363811357,
+      "macro_f1_present": 0.8872912599548372,
+      "f1_background": 0.8249566724436742,
+      "f1_person": 0.9655172413793104,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.8713998660415271
+    },
+    {
+      "arm": "finetune",
+      "seed": 0,
+      "group": "night",
+      "n": 1760,
+      "accuracy": 0.9693181818181819,
+      "macro_f1_present": 0.9726914073826292,
+      "f1_background": 0.9659239842726082,
+      "f1_person": 0.9978165938864629,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.9543336439888164
+    },
+    {
+      "arm": "finetune",
+      "seed": 0,
+      "group": "unknown",
+      "n": 9162,
+      "accuracy": 0.9589609255621043,
+      "macro_f1_present": 0.8637542413530921,
+      "f1_background": 0.9681159420289855,
+      "f1_person": 0.90315229775921,
+      "f1_bicycle": 0.6115702479338843,
+      "f1_car": 0.9721784776902888
+    },
+    {
+      "arm": "finetune",
+      "seed": 1,
+      "group": "all",
+      "n": 14039,
+      "accuracy": 0.941448821141107,
+      "macro_f1_present": 0.7760147876241239,
+      "f1_background": 0.9297820823244553,
+      "f1_person": 0.9571633531461365,
+      "f1_bicycle": 0.2644628099173554,
+      "f1_car": 0.9526509051085486
+    },
+    {
+      "arm": "finetune",
+      "seed": 1,
+      "group": "day",
+      "n": 3117,
+      "accuracy": 0.8581969842797562,
+      "macro_f1_present": 0.8822109178829228,
+      "f1_background": 0.8213879408418657,
+      "f1_person": 0.972183588317107,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.8530612244897959
+    },
+    {
+      "arm": "finetune",
+      "seed": 1,
+      "group": "night",
+      "n": 1760,
+      "accuracy": 0.9732954545454545,
+      "macro_f1_present": 0.9769443134027349,
+      "f1_background": 0.9710144927536232,
+      "f1_person": 0.9978165938864629,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.9620018535681186
+    },
+    {
+      "arm": "finetune",
+      "seed": 1,
+      "group": "unknown",
+      "n": 9162,
+      "accuracy": 0.9636542239685658,
+      "macro_f1_present": 0.8346994860756847,
+      "f1_background": 0.9605579605579606,
+      "f1_person": 0.9338613861386139,
+      "f1_bicycle": 0.46715328467153283,
+      "f1_car": 0.9772253129346314
+    },
+    {
+      "arm": "finetune",
+      "seed": 2,
+      "group": "all",
+      "n": 14039,
+      "accuracy": 0.9539140964456158,
+      "macro_f1_present": 0.8091156238207031,
+      "f1_background": 0.9412249382037902,
+      "f1_person": 0.9649948822927329,
+      "f1_bicycle": 0.36633663366336633,
+      "f1_car": 0.9639060411229232
+    },
+    {
+      "arm": "finetune",
+      "seed": 2,
+      "group": "day",
+      "n": 3117,
+      "accuracy": 0.8941289701636189,
+      "macro_f1_present": 0.9106702605949559,
+      "f1_background": 0.855595667870036,
+      "f1_person": 0.979706088173548,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.8967090257412839
+    },
+    {
+      "arm": "finetune",
+      "seed": 2,
+      "group": "night",
+      "n": 1760,
+      "accuracy": 0.975,
+      "macro_f1_present": 0.9776434999857347,
+      "f1_background": 0.9708609271523179,
+      "f1_person": 0.9978165938864629,
+      "f1_bicycle": 0.0,
+      "f1_car": 0.9642529789184234
+    },
+    {
+      "arm": "finetune",
+      "seed": 2,
+      "group": "unknown",
+      "n": 9162,
+      "accuracy": 0.9702030124426981,
+      "macro_f1_present": 0.8708938533321398,
+      "f1_background": 0.964963503649635,
+      "f1_person": 0.9448818897637795,
+      "f1_bicycle": 0.592,
+      "f1_car": 0.9817300199151442
+    }
+  ],
+  "low_support_classes": [
+    "bicycle"
+  ],
+  "n_test": 14039,
+  "test_class_counts": [
+    3528,
+    2473,
+    38,
+    8000
+  ],
+  "n_test_videos": 8,
+  "test_daynight_counts": {
+    "unknown": 9162,
+    "day": 3117,
+    "night": 1760
+  },
+  "runs": [
+    {
+      "arm": "scratch",
+      "seed": 0,
+      "run_dir": "runs/thermal_scratch_s0",
+      "n": 14039,
+      "accuracy": 0.9432295747560367,
+      "macro_f1": 0.7702289357410632,
+      "per_class": {
+        "background": {
+          "precision": 0.878772378516624,
+          "recall": 0.9739229024943311,
+          "f1": 0.9239042753428341,
+          "support": 3528
+        },
+        "person": {
+          "precision": 0.976465730800991,
+          "recall": 0.9563283461382935,
+          "f1": 0.9662921348314607,
+          "support": 2473
+        },
+        "bicycle": {
+          "precision": 0.14367816091954022,
+          "recall": 0.6578947368421053,
+          "f1": 0.2358490566037736,
+          "support": 38
+        },
+        "car": {
+          "precision": 0.984468339307049,
+          "recall": 0.927,
+          "f1": 0.9548702761861843,
+          "support": 8000
+        }
+      },
+      "confusion": [
+        [
+          3436,
+          6,
+          22,
+          64
+        ],
+        [
+          34,
+          2365,
+          27,
+          47
+        ],
+        [
+          4,
+          3,
+          25,
+          6
+        ],
+        [
+          436,
+          48,
+          100,
+          7416
+        ]
+      ],
+      "classes": [
+        "background",
+        "person",
+        "bicycle",
+        "car"
+      ],
+      "shared_class_scores": {
+        "n": 11528,
+        "n_per_class": {
+          "background": 3528,
+          "car": 8000
+        },
+        "accuracy": 0.9413601665510063,
+        "macro_f1": 0.9433940917661847,
+        "per_class": {
+          "background": {
+            "precision": 0.887396694214876,
+            "recall": 0.9739229024943311,
+            "f1": 0.9286486486486486,
+            "support": 3528
+          },
+          "car": {
+            "precision": 0.9914438502673797,
+            "recall": 0.927,
+            "f1": 0.958139534883721,
+            "support": 8000
+          }
+        },
+        "shared_classes": [
+          "background",
+          "car"
+        ]
+      }
+    },
+    {
+      "arm": "scratch",
+      "seed": 1,
+      "run_dir": "runs/thermal_scratch_s1",
+      "n": 14039,
+      "accuracy": 0.9416625115748984,
+      "macro_f1": 0.7686992796672109,
+      "per_class": {
+        "background": {
+          "precision": 0.8914910226385636,
+          "recall": 0.9710884353741497,
+          "f1": 0.9295889295889296,
+          "support": 3528
+        },
+        "person": {
+          "precision": 0.9664621676891616,
+          "recall": 0.9555196118075212,
+          "f1": 0.9609597397315982,
+          "support": 2473
+        },
+        "bicycle": {
+          "precision": 0.13333333333333333,
+          "recall": 0.8421052631578947,
+          "f1": 0.2302158273381295,
+          "support": 38
+        },
+        "car": {
+          "precision": 0.9850885368126747,
+          "recall": 0.924875,
+          "f1": 0.9540326220101863,
+          "support": 8000
+        }
+      },
+      "confusion": [
+        [
+          3426,
+          10,
+          36,
+          56
+        ],
+        [
+          21,
+          2363,
+          35,
+          54
+        ],
+        [
+          3,
+          1,
+          32,
+          2
+        ],
+        [
+          393,
+          71,
+          137,
+          7399
+        ]
+      ],
+      "classes": [
+        "background",
+        "person",
+        "bicycle",
+        "car"
+      ],
+      "shared_class_scores": {
+        "n": 11528,
+        "n_per_class": {
+          "background": 3528,
+          "car": 8000
+        },
+        "accuracy": 0.9390180430256766,
+        "macro_f1": 0.9450575235285096,
+        "per_class": {
+          "background": {
+            "precision": 0.8970934799685781,
+            "recall": 0.9710884353741497,
+            "f1": 0.9326255614536546,
+            "support": 3528
+          },
+          "car": {
+            "precision": 0.9924882629107982,
+            "recall": 0.924875,
+            "f1": 0.9574894856033646,
+            "support": 8000
+          }
+        },
+        "shared_classes": [
+          "background",
+          "car"
+        ]
+      }
+    },
+    {
+      "arm": "scratch",
+      "seed": 2,
+      "run_dir": "runs/thermal_scratch_s2",
+      "n": 14039,
+      "accuracy": 0.941092670418121,
+      "macro_f1": 0.7804190386598409,
+      "per_class": {
+        "background": {
+          "precision": 0.8754140127388536,
+          "recall": 0.9739229024943311,
+          "f1": 0.9220448141687911,
+          "support": 3528
+        },
+        "person": {
+          "precision": 0.9745170571311138,
+          "recall": 0.9587545491306106,
+          "f1": 0.9665715450468814,
+          "support": 2473
+        },
+        "bicycle": {
+          "precision": 0.16751269035532995,
+          "recall": 0.868421052631579,
+          "f1": 0.28085106382978725,
+          "support": 38
+        },
+        "car": {
+          "precision": 0.9850347407803314,
+          "recall": 0.9215,
+          "f1": 0.9522087315939034,
+          "support": 8000
+        }
+      },
+      "confusion": [
+        [
+          3436,
+          10,
+          20,
+          62
+        ],
+        [
+          24,
+          2371,
+          29,
+          49
+        ],
+        [
+          1,
+          3,
+          33,
+          1
+        ],
+        [
+          464,
+          49,
+          115,
+          7372
+        ]
+      ],
+      "classes": [
+        "background",
+        "person",
+        "bicycle",
+        "car"
+      ],
+      "shared_class_scores": {
+        "n": 11528,
+        "n_per_class": {
+          "background": 3528,
+          "car": 8000
+        },
+        "accuracy": 0.9375433726578765,
+        "macro_f1": 0.94022079807716,
+        "per_class": {
+          "background": {
+            "precision": 0.8810256410256411,
+            "recall": 0.9739229024943311,
+            "f1": 0.9251480883144857,
+            "support": 3528
+          },
+          "car": {
+            "precision": 0.9916599408124832,
+            "recall": 0.9215,
+            "f1": 0.9552935078398341,
+            "support": 8000
+          }
+        },
+        "shared_classes": [
+          "background",
+          "car"
+        ]
+      }
+    },
+    {
+      "arm": "finetune",
+      "seed": 0,
+      "run_dir": "runs/thermal_finetune_s0",
+      "n": 14039,
+      "accuracy": 0.9407365196951349,
+      "macro_f1": 0.8019209706585929,
+      "per_class": {
+        "background": {
+          "precision": 0.8929956060997674,
+          "recall": 0.9793083900226758,
+          "f1": 0.9341624983101258,
+          "support": 3528
+        },
+        "person": {
+          "precision": 0.9287410926365796,
+          "recall": 0.9486453699959563,
+          "f1": 0.9385877175435087,
+          "support": 2473
+        },
+        "bicycle": {
+          "precision": 0.23870967741935484,
+          "recall": 0.9736842105263158,
+          "f1": 0.38341968911917096,
+          "support": 38
+        },
+        "car": {
+          "precision": 0.983976498865002,
+          "recall": 0.921125,
+          "f1": 0.9515139776615663,
+          "support": 8000
+        }
+      },
+      "confusion": [
+        [
+          3455,
+          11,
+          18,
+          44
+        ],
+        [
+          26,
+          2346,
+          25,
+          76
+        ],
+        [
+          1,
+          0,
+          37,
+          0
+        ],
+        [
+          387,
+          169,
+          75,
+          7369
+        ]
+      ],
+      "classes": [
+        "background",
+        "person",
+        "bicycle",
+        "car"
+      ],
+      "shared_class_scores": {
+        "n": 11528,
+        "n_per_class": {
+          "background": 3528,
+          "car": 8000
+        },
+        "accuracy": 0.9389312977099237,
+        "macro_f1": 0.9468953017774472,
+        "per_class": {
+          "background": {
+            "precision": 0.8992712129099427,
+            "recall": 0.9793083900226758,
+            "f1": 0.937584803256445,
+            "support": 3528
+          },
+          "car": {
+            "precision": 0.994064481316606,
+            "recall": 0.921125,
+            "f1": 0.9562058002984494,
+            "support": 8000
+          }
+        },
+        "shared_classes": [
+          "background",
+          "car"
+        ]
+      }
+    },
+    {
+      "arm": "finetune",
+      "seed": 1,
+      "run_dir": "runs/thermal_finetune_s1",
+      "n": 14039,
+      "accuracy": 0.941448821141107,
+      "macro_f1": 0.7760147876241239,
+      "per_class": {
+        "background": {
+          "precision": 0.8847926267281107,
+          "recall": 0.9795918367346939,
+          "f1": 0.9297820823244553,
+          "support": 3528
+        },
+        "person": {
+          "precision": 0.9704904405652536,
+          "recall": 0.9441973311767085,
+          "f1": 0.9571633531461365,
+          "support": 2473
+        },
+        "bicycle": {
+          "precision": 0.1568627450980392,
+          "recall": 0.8421052631578947,
+          "f1": 0.2644628099173554,
+          "support": 38
+        },
+        "car": {
+          "precision": 0.9828525854047587,
+          "recall": 0.92425,
+          "f1": 0.9526509051085486,
+          "support": 8000
+        }
+      },
+      "confusion": [
+        [
+          3456,
+          7,
+          16,
+          49
+        ],
+        [
+          33,
+          2335,
+          26,
+          79
+        ],
+        [
+          5,
+          0,
+          32,
+          1
+        ],
+        [
+          412,
+          64,
+          130,
+          7394
+        ]
+      ],
+      "classes": [
+        "background",
+        "person",
+        "bicycle",
+        "car"
+      ],
+      "shared_class_scores": {
+        "n": 11528,
+        "n_per_class": {
+          "background": 3528,
+          "car": 8000
+        },
+        "accuracy": 0.9411866759195003,
+        "macro_f1": 0.9460725912388015,
+        "per_class": {
+          "background": {
+            "precision": 0.8934850051706308,
+            "recall": 0.9795918367346939,
+            "f1": 0.934559221200649,
+            "support": 3528
+          },
+          "car": {
+            "precision": 0.9934166330780599,
+            "recall": 0.92425,
+            "f1": 0.957585961276954,
+            "support": 8000
+          }
+        },
+        "shared_classes": [
+          "background",
+          "car"
+        ]
+      }
+    },
+    {
+      "arm": "finetune",
+      "seed": 2,
+      "run_dir": "runs/thermal_finetune_s2",
+      "n": 14039,
+      "accuracy": 0.9539140964456158,
+      "macro_f1": 0.8091156238207031,
+      "per_class": {
+        "background": {
+          "precision": 0.9128929142248269,
+          "recall": 0.9713718820861678,
+          "f1": 0.9412249382037902,
+          "support": 3528
+        },
+        "person": {
+          "precision": 0.9771973466003316,
+          "recall": 0.9530934088152042,
+          "f1": 0.9649948822927329,
+          "support": 2473
+        },
+        "bicycle": {
+          "precision": 0.22560975609756098,
+          "recall": 0.9736842105263158,
+          "f1": 0.36633663366336633,
+          "support": 38
+        },
+        "car": {
+          "precision": 0.9820988455052536,
+          "recall": 0.946375,
+          "f1": 0.9639060411229232,
+          "support": 8000
+        }
+      },
+      "confusion": [
+        [
+          3427,
+          7,
+          16,
+          78
+        ],
+        [
+          30,
+          2357,
+          26,
+          60
+        ],
+        [
+          0,
+          1,
+          37,
+          0
+        ],
+        [
+          297,
+          47,
+          85,
+          7571
+        ]
+      ],
+      "classes": [
+        "background",
+        "person",
+        "bicycle",
+        "car"
+      ],
+      "shared_class_scores": {
+        "n": 11528,
+        "n_per_class": {
+          "background": 3528,
+          "car": 8000
+        },
+        "accuracy": 0.9540249826509368,
+        "macro_f1": 0.9563601758333506,
+        "per_class": {
+          "background": {
+            "precision": 0.9202470461868958,
+            "recall": 0.9713718820861678,
+            "f1": 0.9451185879757308,
+            "support": 3528
+          },
+          "car": {
+            "precision": 0.9898025885736698,
+            "recall": 0.946375,
+            "f1": 0.9676017636909706,
+            "support": 8000
+          }
+        },
+        "shared_classes": [
+          "background",
+          "car"
+        ]
+      }
+    }
+  ],
+  "test_images": {
+    "test_set": "cache/thermal_crops_test_images.npz",
+    "label": "image test (official images_thermal_val)",
+    "n": 7418,
+    "class_counts": [
+      1450,
+      1256,
+      135,
+      4577
+    ],
+    "videos_per_class": {
+      "background": 17,
+      "person": 13,
+      "bicycle": 8,
+      "car": 17
+    },
+    "n_videos": 17,
+    "daynight_counts": {
+      "day": 5566,
+      "night": 1852
+    },
+    "low_support_classes": [],
+    "seed_summary": {
+      "scratch": {
+        "accuracy": {
+          "mean": 0.9581198885593601,
+          "std": 0.0032391158966370245,
+          "n": 3,
+          "values": [
+            0.9614451334591534,
+            0.9549743866271232,
+            0.9579401455918037
+          ]
+        },
+        "macro_f1": {
+          "mean": 0.8843511278793218,
+          "std": 0.007640651912899072,
+          "n": 3,
+          "values": [
+            0.8908405384815552,
+            0.8759300122215193,
+            0.886282832934891
+          ]
+        },
+        "f1_background": {
+          "mean": 0.9531640979974466,
+          "std": 0.004042148372207503,
+          "n": 3,
+          "values": [
+            0.9573296627666896,
+            0.9492578529513289,
+            0.9529047782743211
+          ]
+        },
+        "f1_person": {
+          "mean": 0.9484759467878137,
+          "std": 0.005099415040398099,
+          "n": 3,
+          "values": [
+            0.9510763209393346,
+            0.9426005466614603,
+            0.9517509727626459
+          ]
+        },
+        "f1_bicycle": {
+          "mean": 0.6627048423204426,
+          "std": 0.02082669351783324,
+          "n": 3,
+          "values": [
+            0.6798679867986799,
+            0.6395348837209303,
+            0.6687116564417178
+          ]
+        },
+        "f1_car": {
+          "mean": 0.9730596244115844,
+          "std": 0.0017791813629956313,
+          "n": 3,
+          "values": [
+            0.9750881834215167,
+            0.9723267655523578,
+            0.9717639242608792
+          ]
+        },
+        "shared_accuracy": {
+          "mean": 0.9598473535755766,
+          "std": 0.004207307892187185,
+          "n": 3,
+          "values": [
+            0.9646590343454455,
+            0.9568607930977269,
+            0.9580222332835573
+          ]
+        },
+        "shared_macro_f1": {
+          "mean": 0.9668268712694158,
+          "std": 0.0031107789633944044,
+          "n": 3,
+          "values": [
+            0.970314326101136,
+            0.9643380332197364,
+            0.9658282544873747
+          ]
+        },
+        "shared_f1_background": {
+          "mean": 0.958113690569178,
+          "std": 0.004387358986486867,
+          "n": 3,
+          "values": [
+            0.9626297577854671,
+            0.9538674991328477,
+            0.9578438147892191
+          ]
+        },
+        "shared_f1_car": {
+          "mean": 0.9755400519696535,
+          "std": 0.0021868631537580933,
+          "n": 3,
+          "values": [
+            0.9779988944168049,
+            0.9748085673066252,
+            0.9738126941855304
+          ]
+        },
+        "train_min": {
+          "mean": 3.2465975344888895,
+          "std": 0.0373021920074403,
+          "n": 3,
+          "values": [
+            3.2035535071666668,
+            3.266754882450001,
+            3.2694842138500007
+          ]
+        }
+      },
+      "finetune": {
+        "accuracy": {
+          "mean": 0.9599173182349241,
+          "std": 0.0003891549401386097,
+          "n": 3,
+          "values": [
+            0.9596926395254786,
+            0.9596926395254786,
+            0.9603666756538151
+          ]
+        },
+        "macro_f1": {
+          "mean": 0.8875391150823249,
+          "std": 0.004279197311259827,
+          "n": 3,
+          "values": [
+            0.8904424831784404,
+            0.8895499979870547,
+            0.8826248640814794
+          ]
+        },
+        "f1_background": {
+          "mean": 0.9536391560548099,
+          "std": 0.0005245759698205904,
+          "n": 3,
+          "values": [
+            0.953920220082531,
+            0.9530339389784025,
+            0.953963309103496
+          ]
+        },
+        "f1_person": {
+          "mean": 0.9516231703682424,
+          "std": 0.003921806308367227,
+          "n": 3,
+          "values": [
+            0.9474912485414235,
+            0.9520841449162446,
+            0.9552941176470588
+          ]
+        },
+        "f1_bicycle": {
+          "mean": 0.6703167882066965,
+          "std": 0.021216268847635125,
+          "n": 3,
+          "values": [
+            0.6858974358974359,
+            0.6788990825688074,
+            0.6461538461538462
+          ]
+        },
+        "f1_car": {
+          "mean": 0.9745773456995509,
+          "std": 0.00046375162562234417,
+          "n": 3,
+          "values": [
+            0.9744610281923715,
+            0.9741828254847645,
+            0.9750881834215167
+          ]
+        },
+        "shared_accuracy": {
+          "mean": 0.9612853271389857,
+          "std": 0.001245321635882731,
+          "n": 3,
+          "values": [
+            0.9613406338145014,
+            0.9600132736021237,
+            0.9625020740003318
+          ]
+        },
+        "shared_macro_f1": {
+          "mean": 0.9678477242555378,
+          "std": 0.0006504201204691643,
+          "n": 3,
+          "values": [
+            0.9682951575498786,
+            0.967101610328084,
+            0.9681464048886511
+          ]
+        },
+        "shared_f1_background": {
+          "mean": 0.9590313590726985,
+          "std": 0.0007894551056161538,
+          "n": 3,
+          "values": [
+            0.9598615916955018,
+            0.958290244743192,
+            0.9589422407794015
+          ]
+        },
+        "shared_f1_car": {
+          "mean": 0.9766640894383772,
+          "std": 0.0007209726982450745,
+          "n": 3,
+          "values": [
+            0.9767287234042553,
+            0.9759129759129759,
+            0.9773505689979007
+          ]
+        },
+        "train_min": {
+          "mean": 3.2678882669999996,
+          "std": 0.0008259768897289643,
+          "n": 3,
+          "values": [
+            3.2675637199499987,
+            3.268827225616667,
+            3.2672738554333325
+          ]
+        }
+      }
+    },
+    "paired": {
+      "a": "scratch",
+      "b": "finetune",
+      "mcnemar_per_seed": [
+        {
+          "seed": 0,
+          "n_items": 7418,
+          "n01_a_wrong_b_right": 84,
+          "n10_a_right_b_wrong": 97,
+          "p_value": 0.3724648239355135,
+          "acc_a": 0.9614451334591534,
+          "acc_b": 0.9596926395254786
+        },
+        {
+          "seed": 1,
+          "n_items": 7418,
+          "n01_a_wrong_b_right": 131,
+          "n10_a_right_b_wrong": 96,
+          "p_value": 0.02381664315816808,
+          "acc_a": 0.9549743866271232,
+          "acc_b": 0.9596926395254786
+        },
+        {
+          "seed": 2,
+          "n_items": 7418,
+          "n01_a_wrong_b_right": 108,
+          "n10_a_right_b_wrong": 90,
+          "p_value": 0.22690555254948583,
+          "acc_a": 0.9579401455918037,
+          "acc_b": 0.9603666756538151
+        }
+      ],
+      "macro_f1_seed_test": {
+        "n_seeds": 3,
+        "diffs": [
+          -0.0003980553031147638,
+          0.013619985765535358,
+          -0.0036579688534115196
+        ],
+        "mean_diff": 0.003187987203003025,
+        "p_value_ttest_rel": 0.6086155848928255
+      },
+      "per_video_sign_test": {
+        "per_video": [
+          {
+            "video": "57kWWRyeqqHs3Byei",
+            "n_crops": 4557,
+            "acc_a": 0.9532587228439763,
+            "acc_b": 0.9528198376124644,
+            "diff_b_minus_a": -0.0004388852315119207
+          },
+          {
+            "video": "AP7PvpujjZZGLnsJt",
+            "n_crops": 750,
+            "acc_a": 0.968,
+            "acc_b": 0.9706666666666667,
+            "diff_b_minus_a": 0.002666666666666706
+          },
+          {
+            "video": "CcyAxT5682LqWZtBv",
+            "n_crops": 9,
+            "acc_a": 1.0,
+            "acc_b": 1.0,
+            "diff_b_minus_a": 0.0
+          },
+          {
+            "video": "JhYLiFCieHQHaY8o7",
+            "n_crops": 1971,
+            "acc_a": 0.9573820395738204,
+            "acc_b": 0.9583967529173009,
+            "diff_b_minus_a": 0.0010147133434804667
+          },
+          {
+            "video": "KBSpgyBNLpCNTsqtG",
+            "n_crops": 198,
+            "acc_a": 0.9595959595959596,
+            "acc_b": 0.9444444444444444,
+            "diff_b_minus_a": -0.015151515151515138
+          },
+          {
+            "video": "M3RnGhMTucGPeqziZ",
+            "n_crops": 810,
+            "acc_a": 0.9753086419753086,
+            "acc_b": 0.9777777777777777,
+            "diff_b_minus_a": 0.0024691358024691024
+          },
+          {
+            "video": "Qk8msXvMopoYNDdco",
+            "n_crops": 3351,
+            "acc_a": 0.9570277529095792,
+            "acc_b": 0.9603103551178752,
+            "diff_b_minus_a": 0.003282602208296015
+          },
+          {
+            "video": "WcRvuoSJHRxDoTmaT",
+            "n_crops": 288,
+            "acc_a": 0.9756944444444444,
+            "acc_b": 0.9652777777777778,
+            "diff_b_minus_a": -0.01041666666666663
+          },
+          {
+            "video": "YQpCvGJxowy9uhkCw",
+            "n_crops": 579,
+            "acc_a": 0.9447322970639033,
+            "acc_b": 0.9499136442141624,
+            "diff_b_minus_a": 0.005181347150259086
+          },
+          {
+            "video": "k5bTJAiyEgHismN7Y",
+            "n_crops": 747,
+            "acc_a": 0.8942436412315931,
+            "acc_b": 0.9156626506024096,
+            "diff_b_minus_a": 0.021419009370816533
+          },
+          {
+            "video": "kBvcuDMtYv2Z4kmXi",
+            "n_crops": 2433,
+            "acc_a": 0.9864364981504316,
+            "acc_b": 0.9856144677353063,
+            "diff_b_minus_a": -0.0008220304151252966
+          },
+          {
+            "video": "mKfYgxHA8ZZmXvw56",
+            "n_crops": 627,
+            "acc_a": 0.94896331738437,
+            "acc_b": 0.960127591706539,
+            "diff_b_minus_a": 0.011164274322169043
+          },
+          {
+            "video": "nMfT5vK8MfEEjQ44W",
+            "n_crops": 1752,
+            "acc_a": 0.952054794520548,
+            "acc_b": 0.9554794520547946,
+            "diff_b_minus_a": 0.003424657534246589
+          },
+          {
+            "video": "qymmXK6iWMStjBiLf",
+            "n_crops": 588,
+            "acc_a": 0.9965986394557823,
+            "acc_b": 0.9948979591836735,
+            "diff_b_minus_a": -0.00170068027210879
+          },
+          {
+            "video": "u4wQrdwdNJzdq7pXY",
+            "n_crops": 69,
+            "acc_a": 1.0,
+            "acc_b": 1.0,
+            "diff_b_minus_a": 0.0
+          },
+          {
+            "video": "zNdAaaFeDJs27cYb7",
+            "n_crops": 87,
+            "acc_a": 0.896551724137931,
+            "acc_b": 0.896551724137931,
+            "diff_b_minus_a": 0.0
+          },
+          {
+            "video": "zp8ed5vPKfAJ2fKWh",
+            "n_crops": 3438,
+            "acc_a": 0.9531704479348458,
+            "acc_b": 0.9537521815008726,
+            "diff_b_minus_a": 0.0005817335660267542
+          }
+        ],
+        "n_videos": 17,
+        "n_b_better": 9,
+        "n_a_better": 5,
+        "n_tied": 3,
+        "sign_test_p": 0.4239501953125
+      }
+    },
+    "daynight": [
+      {
+        "arm": "scratch",
+        "seed": 0,
+        "group": "all",
+        "n": 7418,
+        "accuracy": 0.9614451334591534,
+        "macro_f1_present": 0.8908405384815552,
+        "f1_background": 0.9573296627666896,
+        "f1_person": 0.9510763209393346,
+        "f1_bicycle": 0.6798679867986799,
+        "f1_car": 0.9750881834215167
+      },
+      {
+        "arm": "scratch",
+        "seed": 0,
+        "group": "day",
+        "n": 5566,
+        "accuracy": 0.9565217391304348,
+        "macro_f1_present": 0.8591477525358112,
+        "f1_background": 0.9552825552825552,
+        "f1_person": 0.9403905447070915,
+        "f1_bicycle": 0.5685279187817259,
+        "f1_car": 0.9723899913718723
+      },
+      {
+        "arm": "scratch",
+        "seed": 0,
+        "group": "night",
+        "n": 1852,
+        "accuracy": 0.9762419006479481,
+        "macro_f1_present": 0.9545184404957033,
+        "f1_background": 0.9621125143513203,
+        "f1_person": 0.9852216748768473,
+        "f1_bicycle": 0.8867924528301887,
+        "f1_car": 0.983947119924457
+      },
+      {
+        "arm": "scratch",
+        "seed": 1,
+        "group": "all",
+        "n": 7418,
+        "accuracy": 0.9549743866271232,
+        "macro_f1_present": 0.8759300122215193,
+        "f1_background": 0.9492578529513289,
+        "f1_person": 0.9426005466614603,
+        "f1_bicycle": 0.6395348837209303,
+        "f1_car": 0.9723267655523578
+      },
+      {
+        "arm": "scratch",
+        "seed": 1,
+        "group": "day",
+        "n": 5566,
+        "accuracy": 0.9477182896155228,
+        "macro_f1_present": 0.8388205690695841,
+        "f1_background": 0.9418145956607495,
+        "f1_person": 0.9292307692307692,
+        "f1_bicycle": 0.5152838427947598,
+        "f1_car": 0.9689530685920578
+      },
+      {
+        "arm": "scratch",
+        "seed": 1,
+        "group": "night",
+        "n": 1852,
+        "accuracy": 0.9767818574514039,
+        "macro_f1_present": 0.9555648340820236,
+        "f1_background": 0.9666283084004603,
+        "f1_person": 0.9852700490998363,
+        "f1_bicycle": 0.8869565217391304,
+        "f1_car": 0.9834044570886676
+      },
+      {
+        "arm": "scratch",
+        "seed": 2,
+        "group": "all",
+        "n": 7418,
+        "accuracy": 0.9579401455918037,
+        "macro_f1_present": 0.886282832934891,
+        "f1_background": 0.9529047782743211,
+        "f1_person": 0.9517509727626459,
+        "f1_bicycle": 0.6687116564417178,
+        "f1_car": 0.9717639242608792
+      },
+      {
+        "arm": "scratch",
+        "seed": 2,
+        "group": "day",
+        "n": 5566,
+        "accuracy": 0.9523895077254761,
+        "macro_f1_present": 0.8582374372382718,
+        "f1_background": 0.9471624266144814,
+        "f1_person": 0.9418367346938775,
+        "f1_bicycle": 0.5754716981132075,
+        "f1_car": 0.9684788895315211
+      },
+      {
+        "arm": "scratch",
+        "seed": 2,
+        "group": "night",
+        "n": 1852,
+        "accuracy": 0.974622030237581,
+        "macro_f1_present": 0.9436729297849337,
+        "f1_background": 0.9664739884393063,
+        "f1_person": 0.9836065573770492,
+        "f1_bicycle": 0.8421052631578947,
+        "f1_car": 0.9825059101654846
+      },
+      {
+        "arm": "finetune",
+        "seed": 0,
+        "group": "all",
+        "n": 7418,
+        "accuracy": 0.9596926395254786,
+        "macro_f1_present": 0.8904424831784404,
+        "f1_background": 0.953920220082531,
+        "f1_person": 0.9474912485414235,
+        "f1_bicycle": 0.6858974358974359,
+        "f1_car": 0.9744610281923715
+      },
+      {
+        "arm": "finetune",
+        "seed": 0,
+        "group": "day",
+        "n": 5566,
+        "accuracy": 0.9550844412504491,
+        "macro_f1_present": 0.8588148747494033,
+        "f1_background": 0.9504659146640511,
+        "f1_person": 0.9382337927514037,
+        "f1_bicycle": 0.5742574257425742,
+        "f1_car": 0.9723023658395845
+      },
+      {
+        "arm": "finetune",
+        "seed": 0,
+        "group": "night",
+        "n": 1852,
+        "accuracy": 0.9735421166306696,
+        "macro_f1_present": 0.9529003551176769,
+        "f1_background": 0.9620253164556962,
+        "f1_person": 0.9771241830065359,
+        "f1_bicycle": 0.8909090909090909,
+        "f1_car": 0.9815428300993848
+      },
+      {
+        "arm": "finetune",
+        "seed": 1,
+        "group": "all",
+        "n": 7418,
+        "accuracy": 0.9596926395254786,
+        "macro_f1_present": 0.8895499979870547,
+        "f1_background": 0.9530339389784025,
+        "f1_person": 0.9520841449162446,
+        "f1_bicycle": 0.6788990825688074,
+        "f1_car": 0.9741828254847645
+      },
+      {
+        "arm": "finetune",
+        "seed": 1,
+        "group": "day",
+        "n": 5566,
+        "accuracy": 0.9545454545454546,
+        "macro_f1_present": 0.8558813521023957,
+        "f1_background": 0.9495839451786589,
+        "f1_person": 0.9412365866121615,
+        "f1_bicycle": 0.5607476635514018,
+        "f1_car": 0.9719572130673605
+      },
+      {
+        "arm": "finetune",
+        "seed": 1,
+        "group": "night",
+        "n": 1852,
+        "accuracy": 0.9751619870410367,
+        "macro_f1_present": 0.9580321954636071,
+        "f1_background": 0.9610983981693364,
+        "f1_person": 0.9868852459016394,
+        "f1_bicycle": 0.9026548672566371,
+        "f1_car": 0.9814902705268154
+      },
+      {
+        "arm": "finetune",
+        "seed": 2,
+        "group": "all",
+        "n": 7418,
+        "accuracy": 0.9603666756538151,
+        "macro_f1_present": 0.8826248640814794,
+        "f1_background": 0.953963309103496,
+        "f1_person": 0.9552941176470588,
+        "f1_bicycle": 0.6461538461538462,
+        "f1_car": 0.9750881834215167
+      },
+      {
+        "arm": "finetune",
+        "seed": 2,
+        "group": "day",
+        "n": 5566,
+        "accuracy": 0.9554437657204455,
+        "macro_f1_present": 0.8485789240578494,
+        "f1_background": 0.9492860659773511,
+        "f1_person": 0.9459041731066461,
+        "f1_bicycle": 0.5263157894736842,
+        "f1_car": 0.972809667673716
+      },
+      {
+        "arm": "finetune",
+        "seed": 2,
+        "group": "night",
+        "n": 1852,
+        "accuracy": 0.9751619870410367,
+        "macro_f1_present": 0.9487202509565091,
+        "f1_background": 0.965034965034965,
+        "f1_person": 0.9852216748768473,
+        "f1_bicycle": 0.8620689655172413,
+        "f1_car": 0.9825553983969826
+      }
+    ],
+    "domain_gap": {
+      "status": "evaluated: runs/object_cnn_noaug_s0/best.pt",
+      "shared_classes": [
+        "background",
+        "car"
+      ],
+      "rgb_model": [
+        {
+          "weights": "runs/object_cnn_noaug_s0/best.pt",
+          "mode": "plain argmax",
+          "bdd_classes": [
+            "background",
+            "car",
+            "bus",
+            "motorcycle"
+          ],
+          "n_predicted_outside_shared": 1366,
+          "n": 6027,
+          "n_per_class": {
+            "background": 1450,
+            "car": 4577
+          },
+          "accuracy": 0.5400696864111498,
+          "macro_f1": 0.6174224955841757,
+          "per_class": {
+            "background": {
+              "precision": 0.5025792188651437,
+              "recall": 0.9406896551724138,
+              "f1": 0.6551392891450528,
+              "support": 1450
+            },
+            "car": {
+              "precision": 0.9712378017462763,
+              "recall": 0.4131527201223509,
+              "f1": 0.5797057020232986,
+              "support": 4577
+            }
+          },
+          "shared_classes": [
+            "background",
+            "car"
+          ]
+        },
+        {
+          "weights": "runs/object_cnn_noaug_s0/best.pt",
+          "mode": "+ E5 logit bias (as deployed)",
+          "bdd_classes": [
+            "background",
+            "car",
+            "bus",
+            "motorcycle"
+          ],
+          "n_predicted_outside_shared": 370,
+          "n": 6027,
+          "n_per_class": {
+            "background": 1450,
+            "car": 4577
+          },
+          "accuracy": 0.7617388418782147,
+          "macro_f1": 0.7646668990572814,
+          "per_class": {
+            "background": {
+              "precision": 0.5810750777432252,
+              "recall": 0.9020689655172414,
+              "f1": 0.7068359902728992,
+              "support": 1450
+            },
+            "car": {
+              "precision": 0.9638872577803875,
+              "recall": 0.7172820624863447,
+              "f1": 0.8224978078416635,
+              "support": 4577
+            }
+          },
+          "shared_classes": [
+            "background",
+            "car"
+          ]
+        }
+      ]
+    },
+    "runs": [
+      {
+        "arm": "scratch",
+        "seed": 0,
+        "run_dir": "runs/thermal_scratch_s0",
+        "n": 7418,
+        "accuracy": 0.9614451334591534,
+        "macro_f1": 0.8908405384815552,
+        "per_class": {
+          "background": {
+            "precision": 0.9553571428571429,
+            "recall": 0.9593103448275863,
+            "f1": 0.9573296627666896,
+            "support": 1450
+          },
+          "person": {
+            "precision": 0.9353348729792148,
+            "recall": 0.9673566878980892,
+            "f1": 0.9510763209393346,
+            "support": 1256
+          },
+          "bicycle": {
+            "precision": 0.6130952380952381,
+            "recall": 0.762962962962963,
+            "f1": 0.6798679867986799,
+            "support": 135
+          },
+          "car": {
+            "precision": 0.9839822024471635,
+            "recall": 0.9663535066637535,
+            "f1": 0.9750881834215167,
+            "support": 4577
+          }
+        },
+        "confusion": [
+          [
+            1391,
+            9,
+            5,
+            45
+          ],
+          [
+            8,
+            1215,
+            18,
+            15
+          ],
+          [
+            8,
+            12,
+            103,
+            12
+          ],
+          [
+            49,
+            63,
+            42,
+            4423
+          ]
+        ],
+        "classes": [
+          "background",
+          "person",
+          "bicycle",
+          "car"
+        ],
+        "shared_class_scores": {
+          "n": 6027,
+          "n_per_class": {
+            "background": 1450,
+            "car": 4577
+          },
+          "accuracy": 0.9646590343454455,
+          "macro_f1": 0.970314326101136,
+          "per_class": {
+            "background": {
+              "precision": 0.9659722222222222,
+              "recall": 0.9593103448275863,
+              "f1": 0.9626297577854671,
+              "support": 1450
+            },
+            "car": {
+              "precision": 0.9899283795881826,
+              "recall": 0.9663535066637535,
+              "f1": 0.9779988944168049,
+              "support": 4577
+            }
+          },
+          "shared_classes": [
+            "background",
+            "car"
+          ]
+        }
+      },
+      {
+        "arm": "scratch",
+        "seed": 1,
+        "run_dir": "runs/thermal_scratch_s1",
+        "n": 7418,
+        "accuracy": 0.9549743866271232,
+        "macro_f1": 0.8759300122215193,
+        "per_class": {
+          "background": {
+            "precision": 0.9502418797512094,
+            "recall": 0.9482758620689655,
+            "f1": 0.9492578529513289,
+            "support": 1450
+          },
+          "person": {
+            "precision": 0.924904214559387,
+            "recall": 0.9609872611464968,
+            "f1": 0.9426005466614603,
+            "support": 1256
+          },
+          "bicycle": {
+            "precision": 0.5263157894736842,
+            "recall": 0.8148148148148148,
+            "f1": 0.6395348837209303,
+            "support": 135
+          },
+          "car": {
+            "precision": 0.9854161992371551,
+            "recall": 0.9595805112519117,
+            "f1": 0.9723267655523578,
+            "support": 4577
+          }
+        },
+        "confusion": [
+          [
+            1375,
+            21,
+            12,
+            42
+          ],
+          [
+            8,
+            1207,
+            28,
+            13
+          ],
+          [
+            6,
+            9,
+            110,
+            10
+          ],
+          [
+            58,
+            68,
+            59,
+            4392
+          ]
+        ],
+        "classes": [
+          "background",
+          "person",
+          "bicycle",
+          "car"
+        ],
+        "shared_class_scores": {
+          "n": 6027,
+          "n_per_class": {
+            "background": 1450,
+            "car": 4577
+          },
+          "accuracy": 0.9568607930977269,
+          "macro_f1": 0.9643380332197364,
+          "per_class": {
+            "background": {
+              "precision": 0.9595254710397767,
+              "recall": 0.9482758620689655,
+              "f1": 0.9538674991328477,
+              "support": 1450
+            },
+            "car": {
+              "precision": 0.9905277401894452,
+              "recall": 0.9595805112519117,
+              "f1": 0.9748085673066252,
+              "support": 4577
+            }
+          },
+          "shared_classes": [
+            "background",
+            "car"
+          ]
+        }
+      },
+      {
+        "arm": "scratch",
+        "seed": 2,
+        "run_dir": "runs/thermal_scratch_s2",
+        "n": 7418,
+        "accuracy": 0.9579401455918037,
+        "macro_f1": 0.886282832934891,
+        "per_class": {
+          "background": {
+            "precision": 0.9499657299520219,
+            "recall": 0.9558620689655173,
+            "f1": 0.9529047782743211,
+            "support": 1450
+          },
+          "person": {
+            "precision": 0.9307458143074582,
+            "recall": 0.9737261146496815,
+            "f1": 0.9517509727626459,
+            "support": 1256
+          },
+          "bicycle": {
+            "precision": 0.5706806282722513,
+            "recall": 0.8074074074074075,
+            "f1": 0.6687116564417178,
+            "support": 135
+          },
+          "car": {
+            "precision": 0.9851818590031433,
+            "recall": 0.9587065763600612,
+            "f1": 0.9717639242608792,
+            "support": 4577
+          }
+        },
+        "confusion": [
+          [
+            1386,
+            9,
+            8,
+            47
+          ],
+          [
+            7,
+            1223,
+            15,
+            11
+          ],
+          [
+            8,
+            10,
+            109,
+            8
+          ],
+          [
+            58,
+            72,
+            59,
+            4388
+          ]
+        ],
+        "classes": [
+          "background",
+          "person",
+          "bicycle",
+          "car"
+        ],
+        "shared_class_scores": {
+          "n": 6027,
+          "n_per_class": {
+            "background": 1450,
+            "car": 4577
+          },
+          "accuracy": 0.9580222332835573,
+          "macro_f1": 0.9658282544873747,
+          "per_class": {
+            "background": {
+              "precision": 0.9598337950138505,
+              "recall": 0.9558620689655173,
+              "f1": 0.9578438147892191,
+              "support": 1450
+            },
+            "car": {
+              "precision": 0.989402480270575,
+              "recall": 0.9587065763600612,
+              "f1": 0.9738126941855304,
+              "support": 4577
+            }
+          },
+          "shared_classes": [
+            "background",
+            "car"
+          ]
+        }
+      },
+      {
+        "arm": "finetune",
+        "seed": 0,
+        "run_dir": "runs/thermal_finetune_s0",
+        "n": 7418,
+        "accuracy": 0.9596926395254786,
+        "macro_f1": 0.8904424831784404,
+        "per_class": {
+          "background": {
+            "precision": 0.9513031550068587,
+            "recall": 0.956551724137931,
+            "f1": 0.953920220082531,
+            "support": 1450
+          },
+          "person": {
+            "precision": 0.9262357414448669,
+            "recall": 0.9697452229299363,
+            "f1": 0.9474912485414235,
+            "support": 1256
+          },
+          "bicycle": {
+            "precision": 0.6045197740112994,
+            "recall": 0.7925925925925926,
+            "f1": 0.6858974358974359,
+            "support": 135
+          },
+          "car": {
+            "precision": 0.9863473589973142,
+            "recall": 0.9628577670963513,
+            "f1": 0.9744610281923715,
+            "support": 4577
+          }
+        },
+        "confusion": [
+          [
+            1387,
+            12,
+            11,
+            40
+          ],
+          [
+            9,
+            1218,
+            16,
+            13
+          ],
+          [
+            9,
+            11,
+            107,
+            8
+          ],
+          [
+            53,
+            74,
+            43,
+            4407
+          ]
+        ],
+        "classes": [
+          "background",
+          "person",
+          "bicycle",
+          "car"
+        ],
+        "shared_class_scores": {
+          "n": 6027,
+          "n_per_class": {
+            "background": 1450,
+            "car": 4577
+          },
+          "accuracy": 0.9613406338145014,
+          "macro_f1": 0.9682951575498786,
+          "per_class": {
+            "background": {
+              "precision": 0.9631944444444445,
+              "recall": 0.956551724137931,
+              "f1": 0.9598615916955018,
+              "support": 1450
+            },
+            "car": {
+              "precision": 0.991005172026085,
+              "recall": 0.9628577670963513,
+              "f1": 0.9767287234042553,
+              "support": 4577
+            }
+          },
+          "shared_classes": [
+            "background",
+            "car"
+          ]
+        }
+      },
+      {
+        "arm": "finetune",
+        "seed": 1,
+        "run_dir": "runs/thermal_finetune_s1",
+        "n": 7418,
+        "accuracy": 0.9596926395254786,
+        "macro_f1": 0.8895499979870547,
+        "per_class": {
+          "background": {
+            "precision": 0.9475119291070211,
+            "recall": 0.9586206896551724,
+            "f1": 0.9530339389784025,
+            "support": 1450
+          },
+          "person": {
+            "precision": 0.9321128909229596,
+            "recall": 0.9729299363057324,
+            "f1": 0.9520841449162446,
+            "support": 1256
+          },
+          "bicycle": {
+            "precision": 0.578125,
+            "recall": 0.8222222222222222,
+            "f1": 0.6788990825688074,
+            "support": 135
+          },
+          "car": {
+            "precision": 0.9883093525179856,
+            "recall": 0.9604544461437623,
+            "f1": 0.9741828254847645,
+            "support": 4577
+          }
+        },
+        "confusion": [
+          [
+            1390,
+            16,
+            8,
+            36
+          ],
+          [
+            11,
+            1222,
+            14,
+            9
+          ],
+          [
+            5,
+            12,
+            111,
+            7
+          ],
+          [
+            61,
+            61,
+            59,
+            4396
+          ]
+        ],
+        "classes": [
+          "background",
+          "person",
+          "bicycle",
+          "car"
+        ],
+        "shared_class_scores": {
+          "n": 6027,
+          "n_per_class": {
+            "background": 1450,
+            "car": 4577
+          },
+          "accuracy": 0.9600132736021237,
+          "macro_f1": 0.967101610328084,
+          "per_class": {
+            "background": {
+              "precision": 0.957960027567195,
+              "recall": 0.9586206896551724,
+              "f1": 0.958290244743192,
+              "support": 1450
+            },
+            "car": {
+              "precision": 0.9918772563176895,
+              "recall": 0.9604544461437623,
+              "f1": 0.9759129759129759,
+              "support": 4577
+            }
+          },
+          "shared_classes": [
+            "background",
+            "car"
+          ]
+        }
+      },
+      {
+        "arm": "finetune",
+        "seed": 2,
+        "run_dir": "runs/thermal_finetune_s2",
+        "n": 7418,
+        "accuracy": 0.9603666756538151,
+        "macro_f1": 0.8826248640814794,
+        "per_class": {
+          "background": {
+            "precision": 0.9576094510076442,
+            "recall": 0.9503448275862069,
+            "f1": 0.953963309103496,
+            "support": 1450
+          },
+          "person": {
+            "precision": 0.9412673879443586,
+            "recall": 0.9697452229299363,
+            "f1": 0.9552941176470588,
+            "support": 1256
+          },
+          "bicycle": {
+            "precision": 0.5526315789473685,
+            "recall": 0.7777777777777778,
+            "f1": 0.6461538461538462,
+            "support": 135
+          },
+          "car": {
+            "precision": 0.9839822024471635,
+            "recall": 0.9663535066637535,
+            "f1": 0.9750881834215167,
+            "support": 4577
+          }
+        },
+        "confusion": [
+          [
+            1378,
+            12,
+            9,
+            51
+          ],
+          [
+            9,
+            1218,
+            17,
+            12
+          ],
+          [
+            6,
+            15,
+            105,
+            9
+          ],
+          [
+            46,
+            49,
+            59,
+            4423
+          ]
+        ],
+        "classes": [
+          "background",
+          "person",
+          "bicycle",
+          "car"
+        ],
+        "shared_class_scores": {
+          "n": 6027,
+          "n_per_class": {
+            "background": 1450,
+            "car": 4577
+          },
+          "accuracy": 0.9625020740003318,
+          "macro_f1": 0.9681464048886511,
+          "per_class": {
+            "background": {
+              "precision": 0.9676966292134831,
+              "recall": 0.9503448275862069,
+              "f1": 0.9589422407794015,
+              "support": 1450
+            },
+            "car": {
+              "precision": 0.9886008046490836,
+              "recall": 0.9663535066637535,
+              "f1": 0.9773505689979007,
+              "support": 4577
+            }
+          },
+          "shared_classes": [
+            "background",
+            "car"
+          ]
+        }
+      }
+    ]
+  }
+}

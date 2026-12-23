@@ -1,0 +1,11 @@
+values:
+  ldw.threshold_m: 0.5
+  ldw.k_hyst: 3
+  ldw.k_temporal: 2
+rule: among thresholds with at least ldw.tune.min_gt_pos val positives and at most
+  a fraction     ldw.tune.max_gt_frac of val frames positive, take the one with the
+  best val F1 of the final arm (cnn_temporal,     best k), then per hysteresis arm
+  the k with the best val F1 at that threshold. Ties keep the smaller     threshold
+  / smaller k (grids are sorted).
+split: tusimple val
+n_images_with_gt: 552

@@ -1,0 +1,9 @@
+values:
+  lane.fit.residual_threshold: 8.0
+  lane.fit.min_inliers: 100
+  lane.patch.threshold: 0.95
+rule: lowest mae_valid among settings with valid_fraction >= best - 0.02; ties keep
+  the earlier grid entry
+split: tusimple val
+n_images: 560
+lane_weights: runs/lane_cnn_s0/best.pt

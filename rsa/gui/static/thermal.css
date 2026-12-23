@@ -1,0 +1,153 @@
+/* Thermal tab (rsa/gui/layout.py build_thermal_tab): appended to style.css by rsa.gui.theme.css().
+   Reuses the cards, KPIs, status cards, segmented controls and tokens of style.css; only what the tab adds is here:
+   the requirements grid, the model status card, the Model tab tables, the colour key, and the per-id rules that
+   style.css writes for the Image tab's own ids. Light on purpose: no backdrop-filter, no animation at rest (the two
+   busy effects run only while body.rsa-busy-thermal is set by app.js and reuse its keyframes). No at-rules either
+   (Gradio rewrites them in launch(css=...)): the layout adapts with auto-fit grids and min(), and the global
+   prefers-reduced-motion override of head.css also covers everything here. */
+
+/* ======================================================================== intro card: requirements + model status */
+.gradio-container #rsa-tintro { gap: 14px !important; }
+.gradio-container #rsa-tintro .html-container { padding: 0 !important; }
+.rsa-treq .rsa-head { margin-bottom: 14px; }
+.rsa-treq-grid { list-style: none; margin: 0 !important; padding: 0 !important; display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.rsa-treq-item { display: flex; align-items: flex-start; gap: 12px; margin: 0 !important; padding: 12px 14px;
+  border-radius: 14px; background: rgba(255, 255, 255, .03); border: 1px solid var(--rsa-line); box-shadow: var(--rsa-hi);
+  transition: border-color .25s var(--rsa-ease), background-color .25s var(--rsa-ease); }
+.rsa-treq-item:hover { border-color: var(--rsa-line-2); background: rgba(255, 255, 255, .045); }
+.rsa-treq-item::marker { content: none; }
+.rsa-treq-ico { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+  color: #fdba74; background: rgba(251, 146, 60, .10); border: 1px solid rgba(251, 146, 60, .28); }
+.rsa-treq-item:nth-child(2) .rsa-treq-ico { color: var(--rsa-ok); background: rgba(52, 211, 153, .10);
+  border-color: rgba(52, 211, 153, .28); }
+.rsa-treq-item:nth-child(3) .rsa-treq-ico { color: #cbd5e1; background: rgba(148, 163, 184, .10);
+  border-color: rgba(148, 163, 184, .28); }
+.rsa-treq-item:nth-child(4) .rsa-treq-ico { color: #a5b4fc; background: rgba(129, 140, 248, .10);
+  border-color: rgba(129, 140, 248, .30); }
+.rsa-treq-ico .rsa-ico { width: 16px; height: 16px; }
+.rsa-treq-item b { display: block; color: var(--rsa-text); font-size: 13.5px; font-weight: 650; letter-spacing: -.01em;
+  line-height: 1.3; }
+.rsa-treq-item p { margin: 3px 0 0 !important; color: var(--rsa-text-3); font-size: 12.5px; line-height: 1.5; }
+
+/* model status strip: ready (green edge, one line) or not installed (amber, why | install) */
+.rsa-tmodel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 14px; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--k) 30%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--k) 9%, transparent), rgba(255, 255, 255, .02) 60%); }
+.rsa-tmodel[data-state=ready] { --k: var(--rsa-ok); }
+.rsa-tmodel[data-state=missing] { --k: var(--rsa-warn); align-items: flex-start; }
+.rsa-tmodel-ico { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+  color: var(--k); background: color-mix(in srgb, var(--k) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--k) 34%, transparent); }
+.rsa-tmodel-ico .rsa-ico { width: 16px; height: 16px; stroke-width: 2.3; }
+.rsa-tmodel-main { flex: 1 1 200px; min-width: 0; }
+.rsa-tmodel-install { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.rsa-tmodel h3 { margin: 0 !important; font-size: 14.5px !important; font-weight: 650 !important; letter-spacing: -.012em;
+  color: var(--rsa-text) !important; line-height: 1.3 !important; }
+.rsa-tmodel-main > p { margin: 3px 0 0 !important; font-size: 12.5px; color: var(--rsa-text-3); line-height: 1.45;
+  overflow-wrap: anywhere; }
+.rsa-tmodel-main > p b { color: var(--rsa-text-2); font-weight: 600; }
+.rsa-tmodel .rsa-tmodel-why { margin: 8px 0 0 !important; font-size: 13px; line-height: 1.5; color: #c9d2df; }
+.rsa-tmodel-install .rsa-tmodel-why { margin: 0 !important; }
+.rsa-tmodel-why b { color: var(--rsa-text); font-weight: 650; }
+.rsa-tmodel-steps { margin: 0 !important; padding: 0 !important; list-style: none; counter-reset: tstep; display: grid; gap: 6px; }
+.rsa-tmodel-steps li { counter-increment: tstep; display: flex; align-items: center; gap: 10px; margin: 0 !important; min-width: 0; }
+.rsa-tmodel-steps li::before { content: counter(tstep); flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid;
+  place-items: center; font: 650 11px/1 var(--font-mono); color: #fde68a; background: rgba(251, 191, 36, .12);
+  border: 1px solid rgba(251, 191, 36, .3); }
+.rsa-tmodel code, .rsa-tmodel-details code, .rsa-treq code {
+  font: 500 12px/1.45 var(--font-mono); color: #cffafe; background: rgba(2, 5, 12, .6); border: 1px solid var(--rsa-line);
+  border-radius: 8px; padding: 2px 7px; overflow-wrap: anywhere; }
+.rsa-tmodel-steps code { display: block; flex: 1 1 auto; min-width: 0; padding: 6px 10px; }
+.rsa-tmodel-facts { margin: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; }
+.rsa-tmodel-facts > div { padding: 7px 12px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--rsa-line); }
+.rsa-tmodel-facts dt { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--rsa-text-3); }
+.rsa-tmodel-facts dd { margin: 2px 0 0 !important; font-size: 14px; font-weight: 640; color: var(--rsa-text);
+  font-variant-numeric: tabular-nums; }
+
+/* ======================================================================== stage: input | viewer (Image-tab rules for our ids) */
+.gradio-container .rsa-stage > .column > #rsa-tviewer { flex-grow: 1 !important; }
+.gradio-container .rsa-stage #rsa-tviewer > * { flex-grow: 0 !important; }
+.gradio-container .rsa-stage #rsa-tviewer > .tabs { flex-grow: 1 !important; display: flex; flex-direction: column; }
+.gradio-container .rsa-stage #rsa-tviewer > .tabs > .tabitem { flex-grow: 1; }
+.gradio-container .rsa-stage #rsa-tviewer > .tabs > .tabitem > .column { flex-grow: 1; }
+.gradio-container .rsa-stage #rsa-tviewer :is(#rsa-toverlay, #rsa-torig) { flex-grow: 1; }
+.gradio-container #rsa-tinput #rsa-tanalyze { margin-top: auto; }
+/* thermal frames are 5:4: on narrow screens the viewer follows the width instead of a 468 px box with bars */
+.gradio-container .rsa-stage #rsa-tviewer :is(#rsa-toverlay, #rsa-torig) { height: min(468px, calc((100vw - 64px) * .8)) !important; }
+#rsa-toverlay { --rsa-empty: "Drop a thermal frame: people, bicycles and cars appear here"; }
+#rsa-torig { --rsa-empty: "The frame as dropped appears here"; }
+/* manual box table, like the Image tab's box table */
+.gradio-container #rsa-tboxes { background: rgba(2, 5, 12, .35) !important; border: 1px solid var(--rsa-line) !important;
+  border-radius: 14px !important; padding: 0 14px !important; }
+.gradio-container #rsa-tboxes > button.label-wrap { padding: 9px 0; font-size: 13px; font-weight: 600; color: var(--rsa-text-2); }
+
+/* display controls under the picture: colour map (segmented) */
+.gradio-container .rsa-ttools { gap: 10px !important; align-items: center !important; flex-wrap: wrap !important; }
+.gradio-container .rsa-ttools > .rsa-chips { flex: 0 0 auto !important; width: auto !important; justify-content: flex-end; }
+.gradio-container #rsa-tcmap { padding: 0 !important; }
+.gradio-container #rsa-tcmap .wrap > label { padding: 7px 10px; font-size: 13px; }
+/* example frames: one row of 5:4 thumbnails instead of 82 px squares wrapping to a second row */
+.gradio-container #rsa-tinput .gallery { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
+.gradio-container #rsa-tinput .gallery-item { width: 100% !important; margin: 0 !important; }
+.gradio-container #rsa-tinput .gallery-item .container.gallery { width: 100% !important; height: auto !important; aspect-ratio: 5 / 4; }
+.gradio-container #rsa-tinput .gallery-item img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+
+/* colour key under the viewer (same colours as rsa.thermal.CLASS_COLORS) */
+.rsa-tlegend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 2px 4px 0; font-size: 12.5px; color: var(--rsa-text-3); }
+.rsa-tlegend em { flex: 1 1 260px; font-style: normal; text-align: right; color: var(--rsa-text-3); opacity: .9; }
+.rsa-tlegend span { display: inline-flex; align-items: center; gap: 7px; }
+.rsa-tlegend i { width: 12px; height: 12px; border-radius: 4px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.rsa-tlegend [data-c=person] { --c: #34d399; }
+.rsa-tlegend [data-c=bicycle] { --c: #22d3ee; }
+.rsa-tlegend [data-c=car] { --c: #93c5fd; }
+.rsa-tlegend [data-c=bg] { --c: #969696; }
+#rsa-tviewer .html-container { padding: 0 !important; }
+
+/* KPI row and insights: the Image tab's look under our ids */
+#rsa-tkpis { padding: 0 !important; }
+#rsa-tkpis .html-container { padding: 0 !important; }
+#rsa-tstatus .prose:not(:has(.rsa-badge, .rsa-time))::before, #rsa-tstatus .html-container > div:empty::before {
+  content: "The model check, the input check and what the thermal CNN found appear here."; }
+
+/* ======================================================================== Model tab */
+.rsa-tmodel-details { display: flex; flex-direction: column; gap: 12px; padding: 2px; }
+.rsa-tmodel-details h4 { margin: 6px 0 0 !important; font-size: 13px !important; font-weight: 650 !important; color: var(--rsa-text-2) !important;
+  letter-spacing: .01em; }
+.rsa-tdl { margin: 0 !important; display: grid; gap: 0; border: 1px solid var(--rsa-line); border-radius: 14px; overflow: hidden;
+  background: rgba(2, 5, 12, .5); }
+.rsa-tdl > div { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr); gap: 12px; padding: 9px 14px;
+  border-top: 1px solid rgba(148, 163, 184, .08); }
+.rsa-tdl > div:first-child { border-top: 0; }
+.rsa-tdl dt { color: var(--rsa-text-3); font-size: 12.5px; font-weight: 600; }
+.rsa-tdl dd { margin: 0 !important; color: var(--rsa-text); font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.rsa-ttable { max-width: 100%; overflow-x: auto; border: 1px solid var(--rsa-line); border-radius: 14px; background: rgba(2, 5, 12, .5); }
+.rsa-ttable table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin: 0 !important; }
+.rsa-ttable th { text-align: left; padding: 8px 12px; background: rgba(255, 255, 255, .04); color: var(--rsa-text-2); font-size: 12px;
+  font-weight: 650; letter-spacing: .02em; white-space: nowrap; border-bottom: 1px solid var(--rsa-line); }
+.rsa-ttable td { padding: 8px 12px; color: #c9d2df; border-top: 1px solid rgba(148, 163, 184, .08); white-space: nowrap; }
+.rsa-ttable td small { color: var(--rsa-text-3); font-size: 11.5px; }
+.rsa-ttable tr.rsa-tsel td { color: var(--rsa-text); background: rgba(52, 211, 153, .06); }
+.rsa-ttable tr.rsa-tsel td:first-child { box-shadow: inset 2px 0 0 var(--rsa-ok); }
+.rsa-tempty { display: flex; align-items: flex-start; gap: 10px; margin: 0 !important; padding: 12px 14px; border-radius: 14px;
+  border: 1px dashed var(--rsa-line-2); color: var(--rsa-text-3); font-size: 13px; line-height: 1.5; }
+.rsa-tempty .rsa-ico { flex: none; width: 16px; height: 16px; margin-top: 2px; color: #93c5fd; }
+
+/* ======================================================================== busy (only while a thermal analysis runs) */
+body.rsa-busy-thermal #rsa-tanalyze {
+  background-image: linear-gradient(115deg, #22d3ee, #818cf8, #c084fc, #818cf8, #22d3ee); background-size: 300% 100%;
+}
+body.rsa-busy-thermal #rsa-tanalyze::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 600%; z-index: -2; pointer-events: none;
+  background: linear-gradient(115deg, #22d3ee, #818cf8, #c084fc, #818cf8, #22d3ee) 0 0 / 50% 100% repeat-x;
+  animation: rsa-flow 2.2s linear infinite;
+}
+body.rsa-busy-thermal #rsa-tkpis .rsa-kpi-value {
+  color: transparent !important; border-radius: 8px; width: 62%; min-height: 34px; position: relative; overflow: hidden;
+}
+body.rsa-busy-thermal #rsa-tkpis .rsa-kpi-value::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -440%; width: 880%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(148, 163, 184, .08) 30%, rgba(148, 163, 184, .2) 50%, rgba(148, 163, 184, .08) 70%) 0 0 / 25% 100% repeat-x;
+  animation: rsa-skeleton 1.3s ease-in-out infinite;
+}
+body.rsa-busy-thermal #rsa-tkpis .rsa-kpi-value small { color: transparent; }

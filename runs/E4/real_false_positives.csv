@@ -1,0 +1,3 @@
+image,ref_id,model,inliers
+sign_scenes/mix_01.jpg,one_way_left,affine,38
+sign_scenes/mix_01.jpg,one_way_left,homography,41

@@ -1,0 +1,46 @@
+{
+  "hardware": "macOS-27.0-arm64-arm-64bit | arm | python 3.11.18 | torch 2.15.0 device mps",
+  "proposer": "detector",
+  "device": "mps",
+  "rows": [
+    {
+      "propose_every": 1,
+      "frames": 100,
+      "mean_ms": 460.61203581106383,
+      "median_ms": 455.75841699610464,
+      "p90_ms": 471.5740372048458,
+      "fps": 2.171024467997586,
+      "stage_lanes_ms": 38.68214041940519,
+      "stage_proposals_ms": 408.718418400822,
+      "stage_classify_ms": 7.601866290351609,
+      "stage_tracking_ms": 0.1600945596874226,
+      "stage_draw_write_ms": 5.282918730517849
+    },
+    {
+      "propose_every": 5,
+      "frames": 100,
+      "mean_ms": 114.54832869028905,
+      "median_ms": 33.252624998567626,
+      "p90_ms": 441.30940418690443,
+      "fps": 8.729939680776644,
+      "stage_lanes_ms": 27.337236239836784,
+      "stage_proposals_ms": 406.78010214905953,
+      "stage_classify_ms": 2.831195852922974,
+      "stage_tracking_ms": 0.06150373083073646,
+      "stage_draw_write_ms": 5.065444979118183
+    },
+    {
+      "propose_every": 10,
+      "frames": 100,
+      "mean_ms": 73.1676716991933,
+      "median_ms": 32.06235450488748,
+      "p90_ms": 82.70167110895605,
+      "fps": 13.667238232086936,
+      "stage_lanes_ms": 26.992612090252806,
+      "stage_proposals_ms": 408.58571239950834,
+      "stage_classify_ms": 2.7767166000558063,
+      "stage_tracking_ms": 0.04223830925184302,
+      "stage_draw_write_ms": 4.842582839919487
+    }
+  ]
+}

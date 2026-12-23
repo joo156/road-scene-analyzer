@@ -1,0 +1,66 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.gradio/
+
+# Datasets and everything derived from them
+# the datasets: the root folder only (rsa/data/ and tools/data/ are code). data/flir_samples/ holds the 11 Thermal tab
+# example frames and is committed; everything else in data/ (tusimple, bdd100k, flir, own, ...) stays out of git.
+/data/*
+!/data/flir_samples/
+cache/
+docs/examples/
+docs/gui_screenshot.png
+docs/gui_auto_screenshot.png
+docs/gui_phase3_*.png
+annotations/tusimple_boxes_check*.jpg
+
+# Model weights, run artifacts, logs (results tables are kept, see below)
+runs/**
+!runs/*/
+!runs/*/metrics.md
+!runs/*/metrics.json
+!runs/*/curves.png
+!runs/*/curves.csv
+!runs/*/confusion_*.png
+!runs/*/meta.json
+!runs/*/config.yaml
+!runs/*/*.csv
+!runs/*/*.md
+!runs/*.md
+!runs/*/tuned.yaml
+!runs/*/*.json
+*.pt
+*.pth
+# The three deployed models are committed (about 3.5 MB) so the app runs right after cloning.
+!runs/lane_cnn_s0/best.pt
+!runs/object_cnn_noaug_s0/best.pt
+!runs/thermal_finetune_s1/best.pt
+*.npz
+*.zip
+logs/
+
+# Course material and local secrets
+docs/brief.txt
+.env
+*.token
+kaggle.json
+docs/gui_phase3_test_*.jpg
+dist/
+
+# E1c replay caches (regenerable)
+runs/E1c/cache/
+runs/E1c/E7/cache/
+runs/_examples_tmp/
+
+# Report figures and deck (not committed). The GUI examples in samples/ (road_*.jpg, video_*.mp4) are committed.
+docs/figures/*.jpg
+docs/Road_Scene_Analyzer.pptx
+docs/Road Scene Analyzer Final Project Report.docx
+docs/figures/_slide_tmp/
+
+# Temporary file of rsa.mp4_faststart while it rewrites a video (replaced atomically when complete)
+*.faststart.tmp

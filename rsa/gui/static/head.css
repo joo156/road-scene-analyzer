@@ -1,0 +1,93 @@
+/* At-rules for the Road Scene Analyzer GUI, injected as a raw <style> through launch(head=...).
+   Why a second file: Gradio rewrites launch(css=...) before using it. Every style rule is kept twice
+   (as written, and prefixed with ".gradio-container.gradio-container-X .contain"), media blocks are kept
+   only in the prefixed form, and @property / @supports are dropped. So the rules here are written to win
+   against those prefixed copies: !important plus one ID-weight :not() on the container. */
+
+@property --rsa-angle { syntax: '<angle>'; initial-value: 280deg; inherits: false; }
+/* pointer spotlight position (app.js): not inherited, so moving it restyles one card, not its whole subtree */
+@property --mx { syntax: '<length-percentage>'; initial-value: 50%; inherits: false; }
+@property --my { syntax: '<length-percentage>'; initial-value: 0%; inherits: false; }
+
+/* browsers without CSS anchor positioning: the selected tab / segment carries its own highlight */
+@supports not (anchor-name: --a) {
+  html body .gradio-container:not(#rsa-0) .tab-container[role=tablist]::after,
+  html body .gradio-container:not(#rsa-0) .rsa-seg .wrap::after { display: none !important; }
+  html body .gradio-container:not(#rsa-0) .tab-container[role=tablist] > button.selected,
+  html body .gradio-container:not(#rsa-0) .rsa-seg .wrap > label.selected {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05)) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), inset 0 -2px 0 rgba(34, 211, 238, .55) !important;
+  }
+}
+
+/* ------------------------------------------------------------------ medium screens */
+@media (max-width: 1100px) {
+  html body .gradio-container:not(#rsa-0) .rsa-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ------------------------------------------------------------------ phones */
+@media (max-width: 640px) {
+  html body .gradio-container:not(#rsa-0) .app { padding: 14px 12px 24px !important; }
+  html body .gradio-container:not(#rsa-0) main.contain > .column { gap: 14px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-top { gap: 14px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-logo { width: 44px !important; height: 44px !important; border-radius: 14px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-logo svg { width: 26px !important; height: 26px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-brand { gap: 12px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-brand-text p { font-size: .88rem !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-top-right { width: 100% !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-card { padding: 14px !important; border-radius: 18px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-settings.gr-accordion { padding: 2px 14px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-settings > button.label-wrap > span:first-child::after { display: none !important; }
+  /* card head with the rotate buttons: heading on its own line, buttons share the next one */
+  html body .gradio-container:not(#rsa-0) .rsa-head-row { flex-wrap: wrap !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-head-row > .block { flex: 1 1 100% !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-head-row > button { flex: 1 1 0 !important; }
+  /* segmented controls: two per row instead of squeezed labels */
+  html body .gradio-container:not(#rsa-0) .rsa-seg .wrap { grid-auto-flow: row !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-columns: unset !important; }
+  html body .gradio-container:not(#rsa-0) .tab-container[role=tablist] { border-radius: 18px !important; }
+  html body .gradio-container:not(#rsa-0) .tab-container[role=tablist] > button { padding: 0 13px !important; }
+  /* media: phone-sized frames instead of the desktop 468 px boxes (no tall letterbox bars) */
+  html body .gradio-container:not(#rsa-0) #rsa-overlay, html body .gradio-container:not(#rsa-0) #rsa-vout,
+  html body .gradio-container:not(#rsa-0) #rsa-gradcam { height: 240px !important; }
+  html body .gradio-container:not(#rsa-0) #rsa-topview { height: 360px !important; }
+  html body .gradio-container:not(#rsa-0) #rsa-preview { height: 220px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-stage-img { height: 200px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-drop { min-height: 220px !important; height: 220px !important; }
+  html body .gradio-container:not(#rsa-0) #rsa-modes > .tab-wrapper .tab-container[role=tablist] > button { padding: 0 20px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-kpis { gap: 10px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-kpi { padding: 13px 14px !important; border-radius: 16px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-kpi-value { font-size: 28px !important; margin-top: 10px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-kpi-label { font-size: 11.5px !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-drop [data-testid=upload-text] h2,
+  html body .gradio-container:not(#rsa-0) .rsa-drop [data-testid=upload-text] .prompt > :first-child { font-size: 16px !important; }
+}
+
+/* ------------------------------------------------------------------ reduced motion: no animation at all */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+  }
+  html body::before { animation: none !important; transform: none !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-drop::before { animation: none !important; --rsa-angle: 280deg; }
+  html body .gradio-container:not(#rsa-0) .rsa-drop [data-testid=upload-icon] { animation: none !important; }
+  html body .gradio-container:not(#rsa-0) [data-testid=status-tracker].wrap:not(.hide)::before { display: none !important; }
+  html body .gradio-container:not(#rsa-0) .rsa-kpi:hover,
+  html body .gradio-container:not(#rsa-0) .rsa-chips label.checkbox-container:hover,
+  html body .gradio-container:not(#rsa-0) button.rsa-primary:hover,
+  html body .gradio-container:not(#rsa-0) .rsa-drop.rsa-drag { transform: none !important; }
+}
+
+/* video Stop button (here, not in style.css: Gradio also emits a container-scoped copy of every style.css rule,
+   and the scoped copy of the "hidden" rule would outrank "body.rsa-busy-video #rsa-vstop", so it never showed) */
+/* Hidden while idle; appears under "Process video" only while a video is processing (body.rsa-busy-video). */
+#rsa-vstop, #rsa-istop, #rsa-tstop { display: none !important; }
+body.rsa-busy-video #rsa-vstop, body.rsa-busy-image #rsa-istop, body.rsa-busy-thermal #rsa-tstop {
+  display: flex !important; margin-top: 10px; border-radius: 14px !important; font-weight: 650;
+  background: rgba(248, 113, 113, .12) !important; color: var(--rsa-bad) !important;
+  border: 1px solid rgba(248, 113, 113, .45) !important; box-shadow: none !important;
+  transition: background-color .2s var(--rsa-ease), border-color .2s var(--rsa-ease);
+}
+body.rsa-busy-video #rsa-vstop:hover, body.rsa-busy-image #rsa-istop:hover, body.rsa-busy-thermal #rsa-tstop:hover {
+  background: rgba(248, 113, 113, .22) !important; border-color: rgba(248, 113, 113, .75) !important;
+}

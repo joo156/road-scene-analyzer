@@ -1,0 +1,12 @@
+image_id,x,y,width,height,predicted_class,score,status
+road_01,368,225,110,95,car,0.9996,processed
+road_01,862,235,186,135,car,0.9973,processed
+road_01,542,233,58,50,car,0.9998,processed
+road_01,150,262,140,70,background,0.9136,processed
+road_02,235,222,195,155,car,0.9998,processed
+road_02,418,230,72,52,car,0.9998,processed
+road_02,557,218,75,67,car,0.9510,processed
+road_02,208,240,62,60,car,0.5362,processed
+road_03,806,238,106,88,car,0.9990,processed
+road_03,735,245,52,38,car,0.9998,processed
+road_03,20,300,150,100,background,0.4914,processed

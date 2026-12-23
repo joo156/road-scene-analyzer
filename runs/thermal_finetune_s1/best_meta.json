@@ -1,0 +1,50 @@
+{
+ "model_name": "object_cnn",
+ "num_classes": 4,
+ "normalize": {
+  "mean": [
+   0.3491306863641118,
+   0.3491306863641118,
+   0.3491306863641118
+  ],
+  "std": [
+   0.3006931471206806,
+   0.3006931471206806,
+   0.3006931471206806
+  ]
+ },
+ "classes": [
+  "background",
+  "person",
+  "bicycle",
+  "car"
+ ],
+ "keys": [
+  "features.0.0.weight",
+  "features.0.1.weight",
+  "features.0.1.bias",
+  "features.0.1.running_mean",
+  "features.0.1.running_var",
+  "features.0.1.num_batches_tracked",
+  "features.1.0.weight",
+  "features.1.1.weight",
+  "features.1.1.bias",
+  "features.1.1.running_mean",
+  "features.1.1.running_var",
+  "features.1.1.num_batches_tracked",
+  "features.2.0.weight",
+  "features.2.1.weight",
+  "features.2.1.bias",
+  "features.2.1.running_mean",
+  "features.2.1.running_var",
+  "features.2.1.num_batches_tracked",
+  "features.3.0.weight",
+  "features.3.1.weight",
+  "features.3.1.bias",
+  "features.3.1.running_mean",
+  "features.3.1.running_var",
+  "features.3.1.num_batches_tracked",
+  "head.3.weight",
+  "head.3.bias"
+ ]
+}

@@ -1,0 +1,65 @@
+# E13: thermal object classification on Teledyne FLIR ADAS v2 (8-bit thermal frames, 640x512).
+# Only factor changed between arms: train.object.init_from (random weights vs our BDD100K RGB object CNN,
+# runs/object_cnn_noaug_s0/best.pt; its 4-class head is replaced because the class list differs).
+# Same epochs / batch / lr / weight decay / class weights as E3, augment false (E3: no gain; the deployed
+# RGB model is the no-aug one), 3 seeds per arm.
+#   python main.py prep --which flir          # splits/flir_*.txt, cache/thermal_crops_*.npz, cache/thermal_counts.json
+#   python main.py exp configs/E13.yaml       # runs/thermal_{scratch,finetune}_s{0,1,2}/, runs/E13/metrics.{json,md}
+# Training runs on a Kaggle GPU (tools/kaggle/README.md).
+name: E13
+seed: 0
+device: auto
+paths:
+  flir: data/flir/FLIR_ADAS_v2          # folder holding images_thermal_train/, images_thermal_val/, video_thermal_test/
+  bdd_object_weights: runs/object_cnn_noaug_s0/best.pt   # domain-gap row (the same file is the fine-tune init)
+  cache: cache
+  splits: splits
+  runs: runs
+
+flir:
+  folders: {train: images_thermal_train, val: images_thermal_val, test: video_thermal_test}
+  # Splits, all grouped by video (extra_info.video_id = the video-<id> prefix of the file name). The official
+  # folders share no video (real file list 2026-12-23: 133 / 17 / 8 videos); prep checks it again.
+  #   train / val: images_thermal_train videos, val_frac of the VIDEOS held out for model selection;
+  #   test: video_thermal_test (8 continuous 30 fps videos, the official test; used once);
+  #   test_images: images_thermal_val (17 videos) as a second held-out test set, because the video test has
+  #   almost no bicycles (113 boxes, 32 with short side >= 24, all in one video).
+  # val_source: official would use images_thermal_val as val and drop test_images.
+  val_source: train_videos
+  val_frac: 0.1
+  # FLIR category -> project label, by NAME (coco ids differ from the README). light / sign become the BDD
+  # hard-background names; every other category (motor, bus, truck, other vehicle, hydrant, dog, ...) is not a
+  # class but still blocks background sampling.
+  name_map: {person: person, bike: bicycle, car: car, light: traffic light, sign: traffic sign}
+  daynight_index_folders: [train, val, test]   # also read index.json video tags; day/night per frame comes first
+  data: thermal_crops                          # cache/thermal_crops_{train,val,test,test_images}.npz
+
+object:
+  # Classes from the published thermal box counts (coco_annotation_counts.txt; train / images val / video test):
+  #   person 50,478 / 4,470 / 12,323; bike 7,237 / 170 / 113; car 73,623 / 7,133 / 30,517;
+  #   motor 1,116 / 55 / 3,314; bus 2,245 / 179 / 0.
+  # Bus has no video-test box and motor only 55 image-val boxes (49 in 6 videos at >= 16 px): not classes.
+  classes: [background, person, bicycle, car]
+  crop: 64
+  pad: 0.10
+  min_short_side: 16                    # thermal people are tiny (median short side ~9 px): 16 keeps 2,473 video-test persons
+                                        # vs 737 at the BDD prep's 24 (bicycle 38 vs 32); cost: up to 4x upsampling into 64 px.
+                                        # Chosen before any training or test evaluation (2026-12-23).
+  class_cap: {car: 8000, person: 8000}  # per split, seeded (the BDD prep capped car at 3,000); true counts are logged
+  background_per_image: 1
+  hard_bg_per_image: 1                  # crops centered on light / sign boxes (hard negatives), as in the BDD prep
+
+# Same optimisation settings as E3. data: thermal_crops selects the thermal caches and the run names
+# runs/thermal_<arm>_s<seed>. patience 30 = no early stop (full cosine schedule, as E2/E3).
+train:
+  object: {model: object_cnn, data: thermal_crops, epochs: 30, batch: 128, lr: 0.001, weight_decay: 0.0001, patience: 30,
+           augment: false, seed: 0, init_from: null}
+
+# The ONLY factor changed. Each arm overrides keys of train.object.
+arms:
+  - {name: scratch, init_from: null}
+  - {name: finetune, init_from: runs/object_cnn_noaug_s0/best.pt}
+seeds: [0, 1, 2]
+
+e13:
+  min_support: 50     # a class with fewer test crops (or fewer than 3 videos) is flagged as low support

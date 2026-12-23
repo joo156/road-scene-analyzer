@@ -1,0 +1,703 @@
+/* Road Scene Analyzer GUI: dark glass, one cyan-to-violet accent, short GPU-friendly motion.
+   Loaded through launch(css=...). Targets stable Gradio class names, data-testids and our own elem_ids /
+   elem_classes (rsa-*), never Svelte hash classes, so a Gradio patch release does not break it.
+   Sections: tokens, page and backdrop, header, tabs, cards, inputs, drop zone, segmented control, chips,
+   primary button, viewer and media, KPIs, insights, tables, settings, progress, video, footer,
+   responsive, reduced motion.
+   Idle budget: a page nobody touches paints nothing. No infinite animation runs at rest (the drop zone's
+   orbit and icon float are paused until hover, focus or a dragged file; the busy effects run only while
+   an analysis does), the backdrop is static, and the large surfaces are tinted glass without
+   backdrop-filter (a blur under every card is recomputed on each scroll or animation frame). */
+
+/* ======================================================================== tokens */
+:root, .dark, gradio-app {
+  --rsa-bg: #05070d;
+  --rsa-bg-2: #0a0f1c;
+  --rsa-glass: rgba(13, 19, 34, 0.62);
+  /* large surfaces (cards, KPIs, settings): no backdrop blur, so a little more opaque to keep the glass */
+  --rsa-glass-solid: rgba(13, 19, 34, 0.70);
+  --rsa-glass-2: rgba(255, 255, 255, 0.035);
+  --rsa-deep: rgba(3, 6, 14, 0.66);
+  --rsa-line: rgba(148, 163, 184, 0.14);
+  --rsa-line-2: rgba(148, 163, 184, 0.26);
+  --rsa-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --rsa-text: #e7ecf5;
+  --rsa-text-2: #a7b2c4;
+  --rsa-text-3: #8d9ab0;
+  --rsa-cyan: #22d3ee;
+  --rsa-indigo: #818cf8;
+  --rsa-violet: #c084fc;
+  --rsa-grad: linear-gradient(115deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
+  --rsa-grad-soft: linear-gradient(115deg, rgba(34, 211, 238, .18), rgba(129, 140, 248, .16), rgba(192, 132, 252, .18));
+  --rsa-ok: #34d399;
+  --rsa-warn: #fbbf24;
+  --rsa-bad: #f87171;
+  --rsa-info: #94a3b8;
+  --rsa-focus: #67e8f9;
+  --rsa-r-card: 20px;
+  --rsa-r: 14px;
+  --rsa-ease: cubic-bezier(.2, .8, .2, 1);
+  --rsa-shadow: 0 1px 0 rgba(255, 255, 255, .035) inset, 0 24px 48px -28px rgba(0, 0, 0, .85),
+                0 2px 8px -2px rgba(0, 0, 0, .35);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace !important;
+  color-scheme: dark;
+}
+
+
+/* ======================================================================== page and backdrop */
+html, body { background: var(--rsa-bg) !important; }
+body { color: var(--rsa-text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility; }
+gradio-app, .gradio-container, .gradio-container .main, .gradio-container .wrap { background: transparent !important; }
+gradio-app { position: relative; z-index: 1; }
+.gradio-container { font-family: var(--font); }
+
+/* aurora: three soft color fields behind everything, low opacity. Static on purpose: a moving layer under
+   the glass repaints the whole window every frame. The layer is the viewport only; the centers are the
+   ones the old oversized layer (inset -25vmax) had, rewritten for this box, so the picture is unchanged. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at calc(18% - 16vmax) calc(12% - 19vmax), rgba(34, 211, 238, .13), transparent 62%),
+    radial-gradient(42vmax 32vmax at calc(84% + 17vmax) calc(4% - 23vmax), rgba(139, 92, 246, .15), transparent 62%),
+    radial-gradient(48vmax 36vmax at calc(62% + 6vmax) calc(96% + 23vmax), rgba(59, 130, 246, .09), transparent 62%);
+}
+/* faint perspective grid that fades out downward: a nod to the bird's-eye view */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(148, 163, 184, .055) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(148, 163, 184, .055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 75%);
+}
+
+.gradio-container { max-width: 1380px !important; margin: 0 auto !important; padding: 0 !important; }
+.gradio-container .main.fillable:not(.fill_width), .gradio-container .app { max-width: 1380px !important; }
+.gradio-container .app { padding: 22px 28px 28px !important; }
+.gradio-container main.contain > .column { gap: 18px; }
+::selection { background: rgba(34, 211, 238, .28); color: #fff; }
+
+/* thin dark scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, .28) transparent; }
+
+/* focus: one clear ring everywhere, keyboard only */
+.gradio-container :is(button, a, input, select, textarea, [role=tab], [tabindex]):focus-visible {
+  outline: 2px solid var(--rsa-focus) !important; outline-offset: 2px !important; box-shadow: none;
+}
+.rsa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ======================================================================== header */
+#rsa-header { margin: 0 0 2px; }
+.rsa-top { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
+  padding: 6px 2px 2px; }
+.rsa-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.rsa-logo {
+  position: relative; flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)), #0b1222;
+  border: 1px solid var(--rsa-line-2);
+  box-shadow: var(--rsa-hi), 0 10px 30px -10px rgba(34, 211, 238, .45), 0 0 0 6px rgba(34, 211, 238, .04);
+}
+.rsa-logo::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background: var(--rsa-grad); opacity: .55;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.rsa-logo svg { width: 30px; height: 30px; }
+.rsa-brand-text h1 {
+  margin: 0 !important; padding: 0; border: 0;
+  font-size: clamp(1.55rem, 1.05rem + 1.5vw, 2.3rem) !important; line-height: 1.04 !important;
+  letter-spacing: -.038em; font-weight: 720 !important;
+  background: linear-gradient(180deg, #ffffff 30%, #b6c2d6); -webkit-background-clip: text; background-clip: text;
+  color: transparent !important;
+}
+.rsa-brand-text p { margin: 6px 0 0 !important; color: var(--rsa-text-2) !important; font-size: .97rem !important;
+  line-height: 1.4; letter-spacing: -.005em; }
+.rsa-top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rsa-chip, .rsa-pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 560; letter-spacing: -.005em; white-space: nowrap;
+  background: var(--rsa-glass); border: 1px solid var(--rsa-line); color: var(--rsa-text-2);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--rsa-hi);
+}
+.rsa-chip .rsa-ico { width: 15px; height: 15px; color: var(--rsa-ok); }
+.rsa-pill { color: var(--rsa-text); transition: border-color .3s var(--rsa-ease), background-color .3s var(--rsa-ease); }
+.rsa-pill-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--rsa-info); }
+.rsa-pill[data-state=idle] .rsa-pill-dot { background: #64748b; }
+.rsa-pill[data-state=busy] { border-color: rgba(34, 211, 238, .45); background: rgba(34, 211, 238, .08); }
+.rsa-pill[data-state=busy] .rsa-pill-dot { background: var(--rsa-cyan); box-shadow: 0 0 10px var(--rsa-cyan); }
+.rsa-pill[data-state=busy] .rsa-pill-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--rsa-cyan); animation: rsa-ping 1.2s cubic-bezier(0, 0, .2, 1) infinite; }
+.rsa-pill[data-state=busy] .rsa-pill-text::after { content: "…"; }
+.rsa-pill[data-state=done] { border-color: rgba(52, 211, 153, .38); }
+.rsa-pill[data-state=done] .rsa-pill-dot { background: var(--rsa-ok); box-shadow: 0 0 10px rgba(52, 211, 153, .8); }
+@keyframes rsa-ping { 0% { transform: scale(1); opacity: .8; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
+
+/* ======================================================================== tabs (segmented, sliding indicator) */
+.gradio-container .tabs > .tab-wrapper { height: auto; padding: 0; margin-bottom: 16px; border: 0; }
+.gradio-container .tab-container[role=tablist] {
+  position: relative; height: auto !important; width: auto; max-width: 100%; gap: 2px; padding: 4px; border-radius: 999px;
+  background: var(--rsa-deep) !important; border: 1px solid var(--rsa-line); box-shadow: var(--rsa-hi);
+  flex-wrap: wrap; overflow: visible; anchor-scope: --rsa-tab;
+}
+/* the measuring copy Gradio keeps off screen must match the visible tabs */
+.gradio-container .tab-container.visually-hidden > button { padding: 0 16px; font-size: 13.5px; font-weight: 580; }
+.gradio-container .tab-container[role=tablist]::-webkit-scrollbar { display: none; }
+.gradio-container .tab-container[role=tablist] > button {
+  position: relative; z-index: 1; height: 34px; padding: 0 16px; border-radius: 999px; border: 0;
+  color: var(--rsa-text-2); font-size: 13.5px; font-weight: 580; letter-spacing: -.005em; background: transparent;
+  transition: color .25s var(--rsa-ease), background-color .25s var(--rsa-ease);
+}
+.gradio-container .tab-container[role=tablist] > button:hover:not(.selected) { color: var(--rsa-text); background: rgba(255, 255, 255, .045); }
+.gradio-container .tab-container[role=tablist] > button.selected { color: #fff; background: transparent; anchor-name: --rsa-tab; }
+.gradio-container .tab-container[role=tablist] > button.selected::after { display: none; }
+/* the indicator itself: one pill that glides to the selected tab (CSS anchor positioning) */
+.gradio-container .tab-container[role=tablist]::after {
+  content: ""; position: absolute; z-index: 0; height: auto; background-color: transparent;
+  top: anchor(--rsa-tab top); bottom: anchor(--rsa-tab bottom); left: anchor(--rsa-tab left); right: anchor(--rsa-tab right);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), inset 0 -2px 0 rgba(34, 211, 238, .55),
+              0 8px 22px -10px rgba(34, 211, 238, .55);
+  transition: left .38s var(--rsa-ease), right .38s var(--rsa-ease), top .38s var(--rsa-ease), bottom .38s var(--rsa-ease);
+}
+
+.gradio-container .overflow-menu > button { border-radius: 999px; border-color: var(--rsa-line); color: var(--rsa-text-2); }
+.gradio-container .overflow-dropdown { background: #0d1324; border: 1px solid var(--rsa-line-2); border-radius: 14px;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .8); }
+.gradio-container .tabitem { padding: 0; border: 0; background: transparent; }
+/* the top-level Image / Video switch is a little larger */
+#rsa-modes > .tab-wrapper { margin-bottom: 18px; }
+#rsa-modes > .tab-wrapper .tab-container[role=tablist] > button { height: 38px; padding: 0 22px; font-size: 14.5px; }
+
+/* ======================================================================== cards */
+.gradio-container .rsa-card {
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .028), rgba(255, 255, 255, 0) 120px), var(--rsa-glass-solid);
+  border: 1px solid var(--rsa-line); border-radius: var(--rsa-r-card); padding: 18px !important; gap: 14px !important;
+  box-shadow: var(--rsa-shadow);
+  transition: border-color .35s var(--rsa-ease), box-shadow .35s var(--rsa-ease);
+}
+.gradio-container .rsa-card:hover { border-color: var(--rsa-line-2); }
+/* soft spotlight that follows the pointer (position set by app.js; centered without it). --mx / --my are
+   registered as non-inherited in head.css, so moving the light restyles the card and this layer only, not
+   every cell of a table inside it; the layer takes them from its card explicitly. */
+.gradio-container .rsa-card { --my: -20%; }
+.gradio-container .rsa-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  --mx: inherit; --my: inherit;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -20%), rgba(129, 140, 248, .07), transparent 45%);
+  opacity: 0; transition: opacity .4s var(--rsa-ease);
+}
+.gradio-container .rsa-card:hover::before { opacity: 1; }
+/* blocks inside a card sit on the card: no second frame */
+.gradio-container .rsa-card .block:not(.rsa-surface):not(.rsa-drop):not(.gr-accordion) {
+  background: transparent; border-color: transparent; box-shadow: none;
+}
+.gradio-container .rsa-card .form { background: transparent; border: 0; box-shadow: none; gap: 12px; }
+.gradio-container .rsa-card .row { gap: 12px; }
+.rsa-head { display: flex; align-items: center; gap: 12px; }
+.rsa-head h3 { margin: 0 !important; font-size: 15px !important; font-weight: 650 !important; letter-spacing: -.012em;
+  color: var(--rsa-text) !important; line-height: 1.25 !important; }
+.rsa-head p { margin: 2px 0 0 !important; font-size: 12.5px !important; color: var(--rsa-text-3) !important; line-height: 1.35 !important; }
+.rsa-step {
+  flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+  font: 650 12px/1 var(--font-mono); color: #cffafe; letter-spacing: 0;
+  background: var(--rsa-grad-soft); border: 1px solid rgba(34, 211, 238, .28); box-shadow: var(--rsa-hi);
+}
+.rsa-step .rsa-ico { width: 16px; height: 16px; color: #a5f3fc; }
+.rsa-help, .gradio-container .rsa-help p { margin: 0 !important; font-size: 12.5px !important; line-height: 1.5 !important;
+  color: var(--rsa-text-3) !important; }
+.gradio-container .rsa-help { padding: 0 2px; }
+.gradio-container .rsa-help strong, .rsa-help b { color: var(--rsa-text-2); font-weight: 600; }
+
+/* ======================================================================== generic inputs */
+.gradio-container [data-testid=block-info], .gradio-container .block-title, .gradio-container label > span[data-testid=block-info] {
+  color: var(--rsa-text) !important; font-weight: 600; font-size: 13px; letter-spacing: -.005em;
+}
+.gradio-container .info-text { color: var(--rsa-text-3); font-size: 12.5px; line-height: 1.45; }
+.gradio-container input[type=text], .gradio-container input[type=number], .gradio-container textarea {
+  font-variant-numeric: tabular-nums; transition: border-color .2s var(--rsa-ease), box-shadow .2s var(--rsa-ease);
+}
+.gradio-container button.secondary:hover { box-shadow: 0 0 0 1px rgba(34, 211, 238, .18), 0 10px 24px -14px rgba(34, 211, 238, .5); }
+/* sliders: accent track fill, round thumb with a glow */
+.gradio-container input[type=range] { accent-color: var(--rsa-cyan); }
+.gradio-container input[type=range]::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(34, 211, 238, .18), 0 2px 8px rgba(0, 0, 0, .5); }
+
+/* ======================================================================== drop zone */
+.gradio-container .rsa-drop {
+  position: relative; isolation: isolate; overflow: hidden !important;
+  border-radius: 18px !important; border: 1px solid transparent !important;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(34, 211, 238, .07), transparent 60%), var(--rsa-deep) !important;
+  box-shadow: inset 0 0 0 1px var(--rsa-line), 0 0 0 0 rgba(34, 211, 238, 0);
+  transition: box-shadow .35s var(--rsa-ease), transform .35s var(--rsa-ease);
+}
+/* the gradient border: a comet of accent light on the edge. At rest it stands still on the top edge (a paused
+   animation paints nothing); it runs round while the pointer is on the zone, the zone has keyboard focus or
+   a file is dragged over the window, and stops where it is when that ends */
+.gradio-container .rsa-drop::before {
+  content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--rsa-angle), transparent 0deg, rgba(34, 211, 238, .9) 40deg,
+              rgba(129, 140, 248, .9) 85deg, rgba(192, 132, 252, .8) 120deg, transparent 170deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: .55; animation: rsa-orbit 7s linear infinite; animation-play-state: paused;
+  transition: opacity .35s var(--rsa-ease);
+}
+.gradio-container .rsa-drop:hover { box-shadow: inset 0 0 0 1px var(--rsa-line-2), 0 18px 50px -24px rgba(34, 211, 238, .55); }
+.gradio-container .rsa-drop:hover::before, .gradio-container .rsa-drop:has(:focus-visible)::before {
+  opacity: .9; animation-play-state: running; }
+/* a file over the window, or over the zone itself */
+body.rsa-dragging .gradio-container .rsa-drop::before { opacity: 1; animation-duration: 2.2s; animation-play-state: running; }
+body.rsa-dragging .gradio-container .rsa-drop { box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .4), 0 0 0 6px rgba(34, 211, 238, .06),
+  0 24px 60px -22px rgba(34, 211, 238, .6); }
+.gradio-container .rsa-drop.rsa-drag, .gradio-container .rsa-drop:has(.hovered) {
+  transform: scale(1.012);
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .7), 0 0 0 8px rgba(34, 211, 238, .10), 0 30px 70px -20px rgba(129, 140, 248, .75) !important;
+}
+.gradio-container .rsa-drop.rsa-drag::before, .gradio-container .rsa-drop:has(.hovered)::before {
+  opacity: 1; animation-duration: 1.4s; animation-play-state: running; }
+/* once a photo is in, the zone calms down: static hairline, no orbit */
+.gradio-container .rsa-drop:has(.image-frame img)::before, .gradio-container .rsa-drop:has(video)::before { animation: none; opacity: 0; }
+/* starts at the resting angle (the light centered on the top edge, cyan to violet left to right) */
+@keyframes rsa-orbit { from { --rsa-angle: 280deg; } to { --rsa-angle: 640deg; } }
+.gradio-container .rsa-drop [data-testid=block-label] { display: none; }
+.gradio-container .rsa-drop [data-testid=upload-text] { color: var(--rsa-text-2); padding: 18px 12px 8px; min-height: 0; }
+.gradio-container .rsa-drop [data-testid=upload-text] h2,
+.gradio-container .rsa-drop [data-testid=upload-text] .prompt > :first-child {
+  font-size: 18px !important; font-weight: 650; letter-spacing: -.02em; color: var(--rsa-text); margin: 0 0 4px; }
+.gradio-container .rsa-drop [data-testid=upload-text] p { font-size: 13px; color: var(--rsa-text-3); margin: 0; }
+.gradio-container .rsa-drop [data-testid=upload-text] .or { color: var(--rsa-text-3); font-size: 12px; }
+.gradio-container .rsa-drop [data-testid=upload-icon] {
+  width: 58px; height: 58px; margin-bottom: 14px; display: grid; place-items: center; border-radius: 18px;
+  color: #a5f3fc; background: var(--rsa-grad-soft); border: 1px solid rgba(34, 211, 238, .32);
+  box-shadow: var(--rsa-hi), 0 12px 34px -12px rgba(34, 211, 238, .7);
+  animation: rsa-float 4.5s ease-in-out infinite; animation-play-state: paused;
+}
+/* the icon bobs only while the zone is in use, like the orbit */
+.gradio-container .rsa-drop:hover [data-testid=upload-icon], .gradio-container .rsa-drop:has(:focus-visible) [data-testid=upload-icon],
+body.rsa-dragging .gradio-container .rsa-drop [data-testid=upload-icon] { animation-play-state: running; }
+.gradio-container .rsa-drop [data-testid=upload-icon] svg { width: 26px; height: 26px; }
+@keyframes rsa-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.gradio-container .rsa-drop .source-selection { border-top: 1px solid var(--rsa-line); background: rgba(255, 255, 255, .015);
+  gap: 6px; padding: 4px 0; }
+.gradio-container .rsa-drop .source-selection button { color: var(--rsa-text-3); border-radius: 8px; transition: color .2s, background-color .2s; }
+.gradio-container .rsa-drop .source-selection button:hover, .gradio-container .rsa-drop .source-selection button.selected {
+  color: var(--rsa-cyan); background: rgba(34, 211, 238, .08); }
+.gradio-container .rsa-drop .image-frame img { object-fit: contain !important; }
+
+/* ======================================================================== segmented control (radio) */
+.gradio-container .rsa-seg { padding: 0 !important; }
+.gradio-container .rsa-seg .wrap {
+  position: relative; display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px;
+  padding: 4px; border-radius: 14px; background: var(--rsa-deep); border: 1px solid var(--rsa-line); box-shadow: var(--rsa-hi);
+  anchor-scope: --rsa-seg;
+}
+.gradio-container .rsa-seg .wrap > label {
+  position: relative; z-index: 1; justify-content: center; min-width: 0; margin: 0; padding: 9px 10px; border: 0 !important;
+  border-radius: 10px; background: transparent !important; box-shadow: none !important; transform: none !important;
+  color: var(--rsa-text-2); font-size: 13.5px; font-weight: 580; white-space: nowrap;
+  transition: color .25s var(--rsa-ease);
+}
+.gradio-container .rsa-seg .wrap > label > span { overflow: hidden; text-overflow: ellipsis; margin: 0 !important; }
+.gradio-container .rsa-seg .wrap > label:hover { color: var(--rsa-text); }
+.gradio-container .rsa-seg .wrap > label input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.gradio-container .rsa-seg .wrap > label.selected { color: #fff; anchor-name: --rsa-seg; }
+.gradio-container .rsa-seg .wrap > label:has(input:focus-visible) { outline: 2px solid var(--rsa-focus); outline-offset: 1px; }
+.gradio-container .rsa-seg .wrap::after {
+  content: ""; position: absolute; z-index: 0; border-radius: 10px;
+  top: anchor(--rsa-seg top); bottom: anchor(--rsa-seg bottom); left: anchor(--rsa-seg left); right: anchor(--rsa-seg right);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), inset 0 -2px 0 rgba(34, 211, 238, .55), 0 8px 22px -12px rgba(34, 211, 238, .6);
+  transition: left .38s var(--rsa-ease), right .38s var(--rsa-ease), top .38s var(--rsa-ease), bottom .38s var(--rsa-ease);
+}
+
+
+
+/* ======================================================================== toggle chips (checkboxes) */
+.gradio-container .rsa-chips, .gradio-container .rsa-chips > .form {
+  display: flex !important; flex-flow: row wrap !important; gap: 8px !important; background: transparent !important;
+  border: 0 !important; box-shadow: none !important; padding: 0 !important;
+}
+.gradio-container .rsa-chips .block, .gradio-container .rsa-chips > .form > * {
+  flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; padding: 0 !important;
+  background: transparent !important; border: 0 !important;
+}
+.gradio-container .rsa-chips label.checkbox-container {
+  gap: 9px; height: 36px; padding: 0 14px 0 11px; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .035); border: 1px solid var(--rsa-line); box-shadow: var(--rsa-hi);
+  transition: background-color .25s var(--rsa-ease), border-color .25s var(--rsa-ease), transform .25s var(--rsa-ease),
+              box-shadow .25s var(--rsa-ease);
+}
+.gradio-container .rsa-chips label.checkbox-container:hover { transform: translateY(-1px); border-color: var(--rsa-line-2);
+  background: rgba(255, 255, 255, .06); }
+.gradio-container .rsa-chips label.checkbox-container:active { transform: scale(.97); }
+.gradio-container .rsa-chips label.checkbox-container:has(input:checked) {
+  background: linear-gradient(180deg, rgba(34, 211, 238, .14), rgba(129, 140, 248, .10));
+  border-color: rgba(34, 211, 238, .45); box-shadow: var(--rsa-hi), 0 6px 18px -10px rgba(34, 211, 238, .7);
+}
+.gradio-container .rsa-chips label.checkbox-container:has(input:focus-visible) { outline: 2px solid var(--rsa-focus); outline-offset: 2px; }
+.gradio-container .rsa-chips label.checkbox-container input { width: 16px; height: 16px; border-radius: 50%; margin: 0; flex: none; outline: none !important; }
+.gradio-container .rsa-chips label.checkbox-container input:checked { box-shadow: 0 0 10px rgba(34, 211, 238, .55); }
+.gradio-container .rsa-chips .label-text { font-size: 13.5px; font-weight: 560; color: var(--rsa-text-2); white-space: nowrap; }
+.gradio-container .rsa-chips label.checkbox-container:has(input:checked) .label-text { color: #ecfeff; }
+
+/* ======================================================================== primary button */
+.gradio-container button.rsa-primary, .gradio-container #rsa-analyze {
+  position: relative; overflow: hidden; isolation: isolate; min-height: 54px; border-radius: 16px; letter-spacing: -.01em;
+  background-image: var(--rsa-grad); background-size: 160% 100%; background-position: 0% 50%; color: #06101c;
+  font-size: 16px; font-weight: 680;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .12),
+              0 14px 34px -14px rgba(129, 140, 248, .85), 0 0 0 1px rgba(255, 255, 255, .06);
+  transition: transform .25s var(--rsa-ease), box-shadow .3s var(--rsa-ease), background-position .6s var(--rsa-ease);
+}
+.gradio-container button.rsa-primary::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .6) 48%, rgba(255, 255, 255, .15) 54%, transparent 70%);
+  transform: translateX(-110%); transition: transform .9s var(--rsa-ease);
+}
+.gradio-container button.rsa-primary:hover { transform: translateY(-2px); background-position: 100% 50%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 22px 44px -16px rgba(129, 140, 248, .95), 0 0 0 1px rgba(255, 255, 255, .12),
+              0 0 36px -6px rgba(34, 211, 238, .45); }
+.gradio-container button.rsa-primary:hover::before { transform: translateX(110%); }
+.gradio-container button.rsa-primary:active { transform: translateY(0) scale(.985); }
+/* one gentle sweep a few seconds after load, so the main action is noticed */
+.gradio-container button.rsa-primary::before { animation: rsa-shine 1.4s var(--rsa-ease) 1.6s 1 both; }
+@keyframes rsa-shine { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+/* while working: the gradient flows. The moving gradient is a layer slid with transform (compositor only),
+   two 300%-wide tiles moved by one tile per loop; animating background-position would repaint every frame */
+body.rsa-busy-image #rsa-analyze, body.rsa-busy-video #rsa-vbtn {
+  background-image: linear-gradient(115deg, #22d3ee, #818cf8, #c084fc, #818cf8, #22d3ee); background-size: 300% 100%;
+}
+body.rsa-busy-image #rsa-analyze::after, body.rsa-busy-video #rsa-vbtn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 600%; z-index: -2; pointer-events: none;
+  background: linear-gradient(115deg, #22d3ee, #818cf8, #c084fc, #818cf8, #22d3ee) 0 0 / 50% 100% repeat-x;
+  animation: rsa-flow 2.2s linear infinite;
+}
+@keyframes rsa-flow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* small ghost buttons (rotate, clear, geometry actions) */
+.gradio-container .rsa-ghost button, .gradio-container button.rsa-ghost {
+  background: rgba(255, 255, 255, .035); border: 1px solid var(--rsa-line); color: var(--rsa-text-2); box-shadow: none;
+}
+.gradio-container button.rsa-ghost:hover { color: var(--rsa-text); background: rgba(255, 255, 255, .07); border-color: var(--rsa-line-2); }
+.gradio-container .rsa-tools { gap: 8px !important; flex-wrap: nowrap !important; }
+.gradio-container .rsa-tools > button { min-width: 0 !important; flex: 1 1 0 !important; }
+
+/* ======================================================================== viewer and media */
+.gradio-container .rsa-surface {
+  background: radial-gradient(100% 80% at 50% 0%, rgba(129, 140, 248, .05), transparent 70%), rgba(2, 5, 12, .72) !important;
+  border: 1px solid var(--rsa-line) !important; border-radius: 16px !important; overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03), inset 0 0 40px rgba(0, 0, 0, .35) !important;
+}
+.gradio-container .rsa-surface img, .gradio-container .rsa-card .image-frame img { object-fit: contain !important; }
+.gradio-container .rsa-surface [data-testid=block-label] { top: 10px; left: 10px; }
+/* small and over still pictures: the only places (with the header pills, the empty-viewer label and toasts)
+   that keep a backdrop blur */
+.gradio-container .icon-button-wrapper { background: rgba(5, 8, 15, .65) !important; border: 1px solid var(--rsa-line) !important;
+  border-radius: 12px !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding: 2px !important; }
+.gradio-container .icon-button-wrapper button { color: var(--rsa-text-2) !important; border-radius: 9px; }
+.gradio-container .icon-button-wrapper button:hover { color: #fff !important; background: rgba(255, 255, 255, .08) !important; }
+/* empty media: an intentional placeholder instead of a gray icon */
+.gradio-container .rsa-surface .empty { position: relative; margin-top: 0; min-height: 100%; height: 100%; }
+.gradio-container .rsa-surface .empty .icon { display: none; }
+.gradio-container .rsa-surface .empty::before {
+  content: ""; position: absolute; inset: 0; opacity: .9;
+  background:
+    linear-gradient(to bottom, transparent 0 46%, rgba(148, 163, 184, .10) 46% calc(46% + 1px), transparent calc(46% + 1px)),
+    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 225' preserveAspectRatio='none'%3e%3cdefs%3e%3clinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3e%3cstop offset='0' stop-color='%2322d3ee' stop-opacity='0'/%3e%3cstop offset='1' stop-color='%23818cf8' stop-opacity='.55'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath d='M190 104 70 225M210 104 330 225' stroke='url(%23g)' stroke-width='2.5' fill='none'/%3e%3cpath d='M200 112v10M200 140v16M200 178v26' stroke='%2394a3b8' stroke-opacity='.35' stroke-width='2' fill='none'/%3e%3c/svg%3e") center / 100% 100% no-repeat;
+}
+.gradio-container .rsa-surface .empty::after {
+  content: attr(aria-label); content: var(--rsa-empty, "Your result appears here"); position: relative;
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 560; color: var(--rsa-text-2);
+  background: rgba(5, 8, 15, .7); border: 1px solid var(--rsa-line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+#rsa-overlay { --rsa-empty: "Drop a photo: lanes, vehicles and signs appear here"; }
+#rsa-topview { --rsa-empty: "The bird's-eye view appears here"; }
+#rsa-preview { --rsa-empty: "Your photo with the road area appears here"; }
+#rsa-gradcam { --rsa-empty: "Pick a box to see what our CNN looked at"; }
+#rsa-vout { --rsa-empty: "The annotated clip appears here"; }
+.gradio-container .rsa-stage-img .empty::after { content: "Turn on stages, then analyze"; }
+/* result reveal (class replayed by app.js when the image changes) */
+/* images only: Safari freezes a playing <video> that has (or had) a CSS filter / transform animation on it */
+.gradio-container .rsa-reveal img { animation: rsa-reveal .55s var(--rsa-ease) both; }
+@keyframes rsa-reveal { from { opacity: 0; transform: scale(.985); filter: blur(6px) saturate(.6); }
+  to { opacity: 1; transform: none; filter: none; } }
+
+/* ======================================================================== KPI cards */
+#rsa-kpis, #rsa-vkpis { padding: 0 !important; }
+.rsa-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.rsa-kpi {
+  position: relative; overflow: hidden; isolation: isolate; min-width: 0; padding: 16px 18px 15px;
+  border-radius: 18px; border: 1px solid var(--rsa-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .005)), var(--rsa-glass-solid);
+  box-shadow: var(--rsa-shadow);
+  transition: transform .3s var(--rsa-ease), border-color .3s var(--rsa-ease), box-shadow .3s var(--rsa-ease);
+  /* longhands on purpose: Gradio re-serializes this sheet, and a var() shorthand next to one of its own
+     longhands would be dropped */
+  animation-name: rsa-rise; animation-duration: .5s; animation-timing-function: var(--rsa-ease);
+  animation-fill-mode: both; animation-delay: calc(var(--i, 0) * 70ms);
+}
+.rsa-kpi::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  --mx: inherit; --my: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .07), transparent 50%);
+  transition: opacity .3s var(--rsa-ease); }
+.rsa-kpi:hover { transform: translateY(-3px); border-color: var(--rsa-line-2);
+  box-shadow: var(--rsa-shadow), 0 18px 40px -22px rgba(129, 140, 248, .55); }
+.rsa-kpi:hover::before { opacity: 1; }
+/* a thin top edge in the card's tone */
+.rsa-kpi::after { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 1px; opacity: .9;
+  background: linear-gradient(90deg, transparent, var(--tone, rgba(148, 163, 184, .35)), transparent); }
+.rsa-kpi[data-tone=ok] { --tone: var(--rsa-ok); --tone-bg: rgba(52, 211, 153, .12); }
+.rsa-kpi[data-tone=warn] { --tone: var(--rsa-warn); --tone-bg: rgba(251, 191, 36, .12); }
+.rsa-kpi[data-tone=bad] { --tone: var(--rsa-bad); --tone-bg: rgba(248, 113, 113, .12); }
+.rsa-kpi[data-tone=accent] { --tone: var(--rsa-cyan); --tone-bg: rgba(34, 211, 238, .12); }
+.rsa-kpi[data-tone=neutral] { --tone: #94a3b8; --tone-bg: rgba(148, 163, 184, .10); }
+.rsa-kpi[data-tone=off], .rsa-kpi[data-tone=idle] { --tone: rgba(148, 163, 184, .4); --tone-bg: rgba(148, 163, 184, .07); }
+.rsa-kpi-top { display: flex; align-items: center; gap: 10px; }
+.rsa-kpi-icon { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+  color: var(--tone); background: var(--tone-bg); border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); }
+.rsa-kpi-icon .rsa-ico { width: 16px; height: 16px; }
+.rsa-kpi-label { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--rsa-text-2); }
+.rsa-kpi-dot { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--tone);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 18%, transparent), 0 0 12px color-mix(in srgb, var(--tone) 70%, transparent); }
+.rsa-kpi[data-tone=idle] .rsa-kpi-dot, .rsa-kpi[data-tone=off] .rsa-kpi-dot { box-shadow: none; }
+.rsa-kpi-value { margin-top: 12px; display: flex; align-items: baseline; gap: 4px; font-size: 34px; line-height: 1;
+  font-weight: 680; letter-spacing: -.04em; color: var(--rsa-text); font-variant-numeric: tabular-nums; }
+.rsa-kpi-value small { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--rsa-text-3); }
+.rsa-kpi[data-tone=idle] .rsa-kpi-value, .rsa-kpi[data-tone=off] .rsa-kpi-value { color: #7d8ba1; }
+.rsa-kpi-sub { margin-top: 8px; font-size: 12.5px; line-height: 1.4; color: var(--rsa-text-3); overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+/* skeleton shimmer on the cards while an analysis runs. The shimmer is a wide layer of 220%-wide tiles slid
+   with transform (compositor only; same tiles and travel as the old background-position 120% -> -120%) */
+body.rsa-busy-image #rsa-kpis .rsa-kpi-value, body.rsa-busy-video #rsa-vkpis .rsa-kpi-value {
+  color: transparent !important; border-radius: 8px; width: 62%; min-height: 34px; position: relative; overflow: hidden;
+}
+body.rsa-busy-image #rsa-kpis .rsa-kpi-value::after, body.rsa-busy-video #rsa-vkpis .rsa-kpi-value::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -440%; width: 880%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(148, 163, 184, .08) 30%, rgba(148, 163, 184, .2) 50%, rgba(148, 163, 184, .08) 70%) 0 0 / 25% 100% repeat-x;
+  animation: rsa-skeleton 1.3s ease-in-out infinite;
+}
+body.rsa-busy-image #rsa-kpis .rsa-kpi-value small, body.rsa-busy-video #rsa-vkpis .rsa-kpi-value small { color: transparent; }
+@keyframes rsa-skeleton { from { transform: translateX(-16.3636%); } to { transform: translateX(16.3636%); } }
+@keyframes rsa-rise { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* ======================================================================== insights (status cards) */
+.gradio-container .rsa-status { min-height: 40px; }
+.gradio-container .rsa-status .prose, .gradio-container .rsa-status .html-container { font-size: 13.5px; }
+.rsa-badge {
+  display: flex; align-items: flex-start; gap: 12px; margin: 0 0 8px; padding: 11px 14px 11px 12px; border-radius: 14px;
+  background: rgba(255, 255, 255, .03); border: 1px solid var(--rsa-line); color: #c9d2df; font-size: 13.5px; line-height: 1.5;
+  box-shadow: var(--rsa-hi); animation: rsa-rise .45s var(--rsa-ease) both;
+  transition: border-color .25s var(--rsa-ease), background-color .25s var(--rsa-ease);
+}
+.rsa-badge:hover { border-color: var(--rsa-line-2); background: rgba(255, 255, 255, .045); }
+.rsa-badge:nth-child(2) { animation-delay: 60ms; } .rsa-badge:nth-child(3) { animation-delay: 120ms; }
+.rsa-badge:nth-child(4) { animation-delay: 180ms; } .rsa-badge:nth-child(5) { animation-delay: 240ms; }
+.rsa-badge:nth-child(6) { animation-delay: 300ms; } .rsa-badge:nth-child(n+7) { animation-delay: 360ms; }
+.rsa-badge b { color: var(--rsa-text); font-weight: 650; }
+.rsa-badge-icon { flex: none; width: 24px; height: 24px; margin-top: -1px; border-radius: 8px; display: grid; place-items: center;
+  color: var(--k); background: color-mix(in srgb, var(--k) 14%, transparent); border: 1px solid color-mix(in srgb, var(--k) 32%, transparent); }
+.rsa-badge-icon .rsa-ico { width: 14px; height: 14px; stroke-width: 2.4; }
+.rsa-badge[data-kind=ok] { --k: var(--rsa-ok); }
+.rsa-badge[data-kind=warn] { --k: var(--rsa-warn); background: rgba(251, 191, 36, .045); border-color: rgba(251, 191, 36, .2); }
+.rsa-badge[data-kind=bad] { --k: var(--rsa-bad); background: rgba(248, 113, 113, .06); border-color: rgba(248, 113, 113, .28); }
+.rsa-badge[data-kind=info] { --k: #93c5fd; }
+.rsa-badge-text { min-width: 0; overflow-wrap: anywhere; }
+.rsa-time { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rsa-line);
+  color: var(--rsa-text-3); font-size: 12.5px; font-variant-numeric: tabular-nums; animation: rsa-rise .45s var(--rsa-ease) .3s both; }
+.rsa-time::before { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; opacity: .8;
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='M12 7v5l3 2'/%3e%3c/svg%3e") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='M12 7v5l3 2'/%3e%3c/svg%3e") center / contain no-repeat; }
+.gradio-container .rsa-status .prose:not(:has(.rsa-badge, .rsa-time))::before, .gradio-container .rsa-status .html-container > div:empty::before {
+  content: "Notes on lanes, vehicles, signs and distances appear here after the analysis.";
+  display: block; padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--rsa-line-2); color: var(--rsa-text-3); font-size: 13px;
+}
+#rsa-vstatus .prose:not(:has(.rsa-badge, .rsa-time))::before, #rsa-vstatus .html-container > div:empty::before {
+  content: "A summary of the clip (camera, lane departures, tracks) appears here."; }
+.gradio-container .rsa-note p, .gradio-container .rsa-note { color: var(--rsa-text-3) !important; font-size: 12.5px !important; line-height: 1.5; }
+.gradio-container .rsa-note p { margin: 0 !important; }
+.gradio-container .rsa-note strong { color: var(--rsa-text); font-weight: 650; }
+
+/* ======================================================================== tables, files, dropdowns */
+.gradio-container .table-container, .gradio-container .table-wrap { border-radius: 14px !important; }
+.gradio-container .table-wrap { border: 1px solid var(--rsa-line) !important; background: rgba(2, 5, 12, .5); }
+.gradio-container .table-wrap table { font-variant-numeric: tabular-nums; }
+.gradio-container .table-wrap th, .gradio-container .table-wrap thead th {
+  background: rgba(255, 255, 255, .04) !important; color: var(--rsa-text-2) !important; font-size: 12px; font-weight: 650;
+  letter-spacing: .02em; border-color: var(--rsa-line) !important; }
+.gradio-container .table-wrap td { border-color: rgba(148, 163, 184, .08) !important; font-size: 13px; }
+.gradio-container .table-wrap tbody tr { transition: background-color .2s var(--rsa-ease); }
+.gradio-container .table-wrap tbody tr:hover td { background: rgba(34, 211, 238, .05) !important; }
+.gradio-container .header-row .label p, .gradio-container .table-container .label p { color: var(--rsa-text-2); font-size: 12.5px; font-weight: 560; }
+.gradio-container .add-row-button { border-radius: 10px; border-color: var(--rsa-line) !important; color: var(--rsa-text-3); }
+.gradio-container .add-row-button:hover { color: var(--rsa-cyan); border-color: rgba(34, 211, 238, .4) !important; }
+.gradio-container [data-testid=file] , .gradio-container .file-preview-holder { border-radius: 14px; }
+.gradio-container .file-preview { font-variant-numeric: tabular-nums; }
+.gradio-container .file-preview a { color: #67e8f9; }
+.gradio-container ul.options { background: #0d1324 !important; border: 1px solid var(--rsa-line-2) !important; border-radius: 12px !important;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .85) !important; }
+.gradio-container ul.options li.selected, .gradio-container ul.options li:hover { background: rgba(34, 211, 238, .1) !important; }
+
+/* ======================================================================== settings */
+.gradio-container .rsa-settings.gr-accordion, .gradio-container .gr-accordion.rsa-settings {
+  border-radius: var(--rsa-r-card) !important; border: 1px solid var(--rsa-line) !important; padding: 4px 18px !important;
+  background: var(--rsa-glass-solid) !important;
+  box-shadow: var(--rsa-shadow) !important; transition: border-color .3s var(--rsa-ease);
+}
+.gradio-container .gr-accordion { transition: border-color .3s var(--rsa-ease); }
+.gradio-container .gr-accordion:hover { border-color: var(--rsa-line-2) !important; }
+.gradio-container .gr-accordion > button.label-wrap { padding: 12px 0; font-size: 14.5px; font-weight: 620; color: var(--rsa-text);
+  letter-spacing: -.01em; }
+.gradio-container .gr-accordion > button.label-wrap .icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9px;
+  font-size: 9px; color: var(--rsa-text-2); background: rgba(255, 255, 255, .05); border: 1px solid var(--rsa-line);
+  transition: transform .35s var(--rsa-ease) !important; }
+.gradio-container .rsa-settings > button.label-wrap > span:first-child { display: inline-flex; align-items: center; gap: 10px; }
+.gradio-container .rsa-settings > button.label-wrap > span:first-child::before {
+  content: ""; width: 18px; height: 18px; background: var(--rsa-cyan);
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3e%3cpath d='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0'/%3e%3ccircle cx='16' cy='6' r='2'/%3e%3ccircle cx='10' cy='12' r='2'/%3e%3ccircle cx='18' cy='18' r='2'/%3e%3c/svg%3e") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3e%3cpath d='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0'/%3e%3ccircle cx='16' cy='6' r='2'/%3e%3ccircle cx='10' cy='12' r='2'/%3e%3ccircle cx='18' cy='18' r='2'/%3e%3c/svg%3e") center / contain no-repeat; }
+.gradio-container .rsa-settings > button.label-wrap > span:first-child::after {
+  content: var(--rsa-acc-sub, ""); font-size: 12.5px; font-weight: 500; color: var(--rsa-text-3); letter-spacing: 0; }
+#rsa-settings { --rsa-acc-sub: "Road geometry · detection · models and paths"; }
+#rsa-vsettings { --rsa-acc-sub: "Sampling, length, proposer, fit"; }
+.gradio-container .gr-accordion [data-testid=accordion-content] { padding: 2px 0 14px; animation: rsa-rise .35s var(--rsa-ease) both; }
+.gradio-container .rsa-settings .block { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.gradio-container .rsa-settings .form { background: transparent !important; border: 0 !important; gap: 14px; }
+.gradio-container .rsa-settings .tabitem .column { gap: 14px; }
+.gradio-container .rsa-settings .rsa-field-group { padding: 14px !important; border-radius: 16px; border: 1px solid var(--rsa-line);
+  background: rgba(2, 5, 12, .35); }
+.gradio-container .rsa-geo-note p { font-variant-numeric: tabular-nums; }
+/* nested accordion inside a card (video settings) */
+.gradio-container .rsa-card .gr-accordion { background: rgba(2, 5, 12, .35) !important; border: 1px solid var(--rsa-line) !important;
+  border-radius: 16px !important; padding: 2px 14px !important; }
+
+/* ======================================================================== progress and pending */
+/* no backdrop blur on these overlays: the sweep below moves inside them, so a blur would be recomputed over
+   every pending output on every frame of the analysis. A slightly deeper tint instead, and the next rule. */
+.gradio-container [data-testid=status-tracker].wrap:not(.hide) { border-radius: inherit; }
+.gradio-container [data-testid=status-tracker].wrap:not(.hide):not(.translucent):not(.generating) {
+  background: linear-gradient(180deg, rgba(8, 12, 24, .86), rgba(8, 12, 24, .74)) !important;
+}
+/* the picture under a pending overlay still goes soft, as with the old backdrop blur, but as a plain filter on
+   the media: painted once when the overlay shows, untouched by the sweep moving above it (!important beats
+   the fill of an earlier reveal animation; streaming outputs stay sharp) */
+.gradio-container .rsa-surface:has(> [data-testid=status-tracker]:not(.hide):not(.generating)) :is(img, .empty) {
+  filter: blur(4px) !important;
+}
+/* gradient sweep over anything that is being computed */
+.gradio-container [data-testid=status-tracker].wrap:not(.hide)::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(34, 211, 238, .10) 42%, rgba(129, 140, 248, .16) 50%,
+              rgba(192, 132, 252, .10) 58%, transparent 75%);
+  transform: translateX(-100%); animation: rsa-sweep 1.5s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+@keyframes rsa-sweep { to { transform: translateX(100%); } }
+.gradio-container [data-testid=status-tracker] .eta-bar { background: var(--rsa-grad-soft) !important; opacity: 1 !important; }
+.gradio-container [data-testid=status-tracker] :is(.progress-text, .meta-text, .meta-text-center) {
+  z-index: 2; font: 560 11.5px/1.3 var(--font-mono); color: var(--rsa-text-2); background: rgba(5, 8, 15, .82) !important;
+  border: 1px solid var(--rsa-line); border-radius: 999px; padding: 3px 9px; margin: 8px;
+}
+.gradio-container [data-testid=status-tracker] .progress-level-inner { color: var(--rsa-text-2); font-size: 12px; }
+.gradio-container [data-testid=status-tracker] .progress-bar-wrap { height: 6px; border-radius: 999px; overflow: hidden;
+  border: 1px solid var(--rsa-line); background: rgba(255, 255, 255, .05); }
+.gradio-container [data-testid=status-tracker] .progress-bar { border-radius: 999px; background: var(--rsa-grad) !important;
+  box-shadow: 0 0 12px rgba(34, 211, 238, .6); }
+.gradio-container [data-testid=status-tracker].generating { border: 1px solid rgba(34, 211, 238, .55) !important;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, .15), 0 0 26px -6px rgba(34, 211, 238, .55); animation: none; }
+/* the breathing glow fades an indigo halo in and out (opacity: compositor only) instead of animating box-shadow */
+.gradio-container [data-testid=status-tracker].generating::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, .25), 0 0 34px -4px rgba(129, 140, 248, .6);
+  animation: rsa-glow 1.8s ease-in-out infinite;
+}
+@keyframes rsa-glow { 50% { opacity: 1; } }
+.gradio-container [data-testid=status-tracker] .error { border-radius: 999px; font-size: 13px; }
+/* small spinner: the accent ring */
+.gradio-container [data-testid=status-tracker] svg circle { stroke: var(--rsa-cyan); }
+/* toasts */
+.toast-wrap .toast-item, .gradio-container .toast-body { background: rgba(13, 19, 34, .92) !important; border: 1px solid var(--rsa-line-2) !important;
+  border-radius: 16px !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .9) !important; }
+
+/* ======================================================================== examples gallery */
+.gradio-container .rsa-card .gallery, .gradio-container .rsa-card [data-testid=examples] { gap: 8px; }
+.gradio-container .rsa-card .gallery-item, .gradio-container .rsa-card button.gallery-item {
+  border-radius: 12px !important; overflow: hidden; border: 1px solid var(--rsa-line) !important; background: rgba(2, 5, 12, .5) !important;
+  transition: transform .25s var(--rsa-ease), border-color .25s var(--rsa-ease), box-shadow .25s var(--rsa-ease); }
+.gradio-container .rsa-card .gallery-item:hover { transform: translateY(-2px); border-color: rgba(34, 211, 238, .5) !important;
+  box-shadow: 0 12px 28px -14px rgba(34, 211, 238, .6); }
+
+/* ======================================================================== footer */
+.gradio-container footer { opacity: .85; font-size: 12px; margin-top: 8px; transition: opacity .3s; }
+.gradio-container footer:hover { opacity: 1; }
+
+/* responsive rules, reduced motion, anchor fallbacks and the registered angle property are in head.css:
+   Gradio rewrites at-rules of launch(css=...) (media blocks get scoped, the others are dropped) */
+
+
+
+
+
+/* ======================================================================== layout fixes (Gradio wrappers) */
+/* our own HTML blocks: no inner padding (Gradio pads .html-container by the block padding) */
+#rsa-header .html-container, .gradio-container .rsa-card .html-container, #rsa-kpis .html-container,
+#rsa-vkpis .html-container { padding: 0 !important; }
+/* chips: Gradio centers blocks with auto margins; inside a wrapping flex row that spreads them out */
+.gradio-container .rsa-chips .block { margin: 0 !important; }
+.gradio-container .rsa-seg { overflow: visible !important; padding: 2px 0 0 2px !important; }
+.gradio-container .rsa-seg [data-testid=block-info] { overflow: visible; }
+.gradio-container .icon-button-wrapper:not(:has(button, a)) { display: none !important; }
+/* hero: both columns share one height; the input card keeps its natural spacing and pins the main button
+   to the bottom, the viewer card takes the spare height */
+.gradio-container .rsa-stage > .column > *, .gradio-container .rsa-eq > .column > * { flex-grow: 0 !important; }
+.gradio-container .rsa-stage > .column.rsa-card > *, .gradio-container .rsa-stage #rsa-viewer > * { flex-grow: 0 !important; }
+.gradio-container .rsa-stage > .column > #rsa-viewer, .gradio-container .rsa-stage > .column > #rsa-vviewer { flex-grow: 1 !important; }
+.gradio-container #rsa-vviewer > * { flex-grow: 0 !important; }
+.gradio-container #rsa-vinput .rsa-primary { margin-top: auto; }
+.gradio-container .rsa-stage-right { gap: 14px !important; }
+.gradio-container .rsa-stage > .column > .rsa-drop { flex-grow: 1 !important; min-height: 250px; }
+.gradio-container #rsa-input #rsa-analyze { margin-top: auto; }
+.gradio-container .rsa-head-row { flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; }
+.gradio-container .rsa-head-row > .block { min-width: 0 !important; }
+.gradio-container .rsa-head-row > button { flex: none !important; padding: 7px 11px; font-size: 12.5px; }
+/* settings: one left edge for help text, sliders, fields */
+.gradio-container .rsa-settings .html-container { padding: 0 !important; }
+.gradio-container .rsa-settings .block.padded { padding: 6px 0 !important; }
+.gradio-container .rsa-settings .rsa-seg { padding: 6px 0 0 1px !important; }
+.gradio-container #rsa-vviewer > #rsa-vout { flex-grow: 1 !important; }
+/* video drop zone: our own two-line prompt instead of the stock three-line text */
+.gradio-container #rsa-vdrop [data-testid=upload-text] { font-size: 0 !important; line-height: 0; gap: 0; }
+.gradio-container #rsa-vdrop [data-testid=upload-text] .or { display: none; }
+.gradio-container #rsa-vdrop [data-testid=upload-text] [data-testid=upload-icon] { order: 0; }
+.gradio-container #rsa-vdrop [data-testid=upload-text]::before {
+  order: 1; content: "Drop a clip here"; font-size: 18px; line-height: 1.3; font-weight: 650; letter-spacing: -.02em;
+  color: var(--rsa-text); margin-bottom: 4px; }
+.gradio-container #rsa-vdrop [data-testid=upload-text]::after {
+  order: 2; content: "or click to browse (mp4, mov)"; font-size: 13px; line-height: 1.4; color: var(--rsa-text-3); }
+/* expected time under the video button */
+.gradio-container .rsa-eta p { display: flex; align-items: center; justify-content: center; gap: 7px; text-align: center; }
+.gradio-container .rsa-eta p::before { content: ""; flex: none; width: 13px; height: 13px; background: currentColor; opacity: .8;
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='M12 7v5l3 2'/%3e%3c/svg%3e") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='M12 7v5l3 2'/%3e%3c/svg%3e") center / contain no-repeat; }
+/* labels that start flush with an overflow-hidden box lose the first glyph's left pixel */
+.gradio-container [data-testid=block-info], .gradio-container .header-row .label p,
+.gradio-container .table-container .label p { padding-left: 2px; overflow: visible; }
+/* the box table accordion inside the viewer */
+.gradio-container #rsa-boxtable { background: rgba(2, 5, 12, .35) !important; border: 1px solid var(--rsa-line) !important;
+  border-radius: 14px !important; padding: 0 14px !important; }
+.gradio-container #rsa-boxtable > button.label-wrap { padding: 9px 0; font-size: 13px; font-weight: 600; color: var(--rsa-text-2); }
+.rsa-kpi-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rsa-kpi-dot { flex: none; }
+/* never wider than the screen: wide tables scroll inside their card instead of stretching the page */
+.gradio-container { width: 100% !important; min-width: 0 !important; }
+.gradio-container .main, .gradio-container .wrap, .gradio-container main.contain, .gradio-container .tabs,
+.gradio-container .tabitem, .gradio-container .column, .gradio-container .block { min-width: 0; }
+.gradio-container .table-container, .gradio-container .table-wrap { max-width: 100%; }
+/* the viewer's media fills whatever height the hero row gives it (only the active tab panel is mounted) */
+.gradio-container .rsa-stage #rsa-viewer > .tabs { flex-grow: 1 !important; display: flex; flex-direction: column; }
+.gradio-container .rsa-stage #rsa-viewer > .tabs > .tabitem { flex-grow: 1; }
+.gradio-container .rsa-stage #rsa-viewer > .tabs > .tabitem > .column { flex-grow: 1; }
+.gradio-container .rsa-stage #rsa-viewer :is(#rsa-overlay, #rsa-topview, #rsa-preview) { flex-grow: 1; }
+/* slider value boxes: room for "-640.0" without clipping */
+.gradio-container .rsa-settings input[type=number] { min-width: 4.8em; text-align: right; }

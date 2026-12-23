@@ -1,0 +1,7 @@
+# Constraints for an Intel (x86_64) Mac. Use together with the other requirement files:
+#   .venv/bin/pip install -r requirements.txt -r requirements-gui.txt -c requirements-intel-mac.txt
+# torch 2.2.2 is the last PyTorch release with Intel macOS wheels (later releases ship Apple Silicon wheels only),
+# torchvision 0.17.2 is its matching release, and both were built against NumPy 1.x, so NumPy must stay below 2.
+torch==2.2.2
+torchvision==0.17.2
+numpy<2
